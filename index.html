@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout idea: แอปมือถือกลางจอ พื้นหลังพาสเทลมีก้อนสีลอย การ์ดโค้งมน ปุ่มเขียวหม่น */
+:root{--bg:#FFF6EA;--paper:#FFFBF4;--card:#FFFFFF;--ink:#1F3B3A;--muted:#6C8281;--teal:#1E6B67;--teal-d:#154F4C;--mint:#DDF2D9;--yellow:#FFEDB5;--pink:#FFD9DC;--lav:#E7DEFA;--blue:#D8EAFB;--peach:#FFE0CC;--line:#F0E6D6;--font:'Prompt','Noto Sans Thai',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+button{font-family:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.2A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19c3-4 6-7 10-9"/></symbol>
+  </svg>
+
+<div class="blobs" aria-hidden="true"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i></div>
+
+<style>
+.blobs{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bl{position:absolute;border-radius:50%;filter:blur(2px);animation:float 14s ease-in-out infinite}
+.b1{width:340px;height:340px;right:-90px;top:-80px;background:radial-gradient(circle at 35% 35%,#CFE6FB,#BFD9F5 60%,transparent 72%)}
+.b2{width:360px;height:360px;left:-120px;bottom:-110px;background:radial-gradient(circle at 60% 40%,#FFCFC9,#FFC0B8 60%,transparent 72%);animation-delay:-5s}
+.b3{width:260px;height:260px;right:-60px;bottom:-40px;background:radial-gradient(circle at 40% 40%,#FFE9A8,#FFDF8B 60%,transparent 72%);animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(14px,-18px) scale(1.05)}}
+.app{position:relative;z-index:1;width:100%;max-width:440px;min-height:100vh;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#FFFCF6 0%,#FFF5E6 100%);overflow:clip}
+@media (min-width:600px){.app{margin:24px auto;min-height:calc(100dvh - 48px);border-radius:44px;box-shadow:0 0 0 10px rgba(255,255,255,.7),0 30px 70px -20px rgba(60,80,80,.28)}}
+@media (min-width:700px){.app{max-width:none;margin:0;min-height:100dvh;border-radius:0;box-shadow:none}.app .screen{padding:10px max(32px,6vw) 28px}.app .tabbar{padding:0 max(24px,6vw) 16px}.tabbar>*{max-width:640px;margin-left:auto;margin-right:auto}}
+@media (min-width:1100px){.app{zoom:1.25;max-width:600px;margin:24px auto;min-height:calc((100dvh - 48px)/1.25);border-radius:44px;box-shadow:0 0 0 10px rgba(255,255,255,.7),0 30px 70px -20px rgba(60,80,80,.28)}.app .screen{padding:6px 22px 24px}.app .tabbar{padding:0 14px 14px}}
+html,body{-webkit-text-size-adjust:100%;overflow-x:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 6px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.2px;border:0;background:none;padding:0;cursor:pointer}
+.logo-mark{width:38px;height:38px;border-radius:13px;background:var(--teal);display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover .logo-mark{transform:rotate(-12deg) scale(1.08)}
+.top-right{display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px -6px rgba(40,70,70,.3);display:grid;place-items:center;cursor:pointer;position:relative;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.icon-btn:hover{transform:translateY(-2px) rotate(-6deg)}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#FF6B6B;border:2px solid #fff;animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,107,107,.5)}70%,100%{box-shadow:0 0 0 8px rgba(255,107,107,0)}}
+.avatar{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,#FFD9DC,#E7DEFA);font:700 17px var(--font);color:var(--teal);cursor:pointer;display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.avatar:hover{transform:scale(1.1)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sub{color:var(--muted);font-size:14.5px}
+.tagline{padding:0 22px 6px;color:var(--muted);font-size:15px}
+</style>
+
+<main class="app" id="app">
+  <header class="topbar" id="topbar">
+    <button class="logo" data-act="go" data-to="home" aria-label="ไปหน้าหลัก Dear You">
+      <span class="logo-mark"><svg class="ic" style="stroke:#fff;width:22px;height:22px"><use href="#i-chat"/></svg></span>
+      <span>Dear You</span>
+    </button>
+    <div class="top-right">
+      <button class="icon-btn" data-act="go" data-to="results" aria-label="คำตอบใหม่จากเพื่อน"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+      <button class="avatar" id="avatarBtn" data-act="go" data-to="profile" aria-label="โปรไฟล์">ฟ</button>
+    </div>
+  </header>
+
+<style>
+.screens{flex:1;position:relative;padding-bottom:104px}
+.screen{display:none;padding:6px 22px 24px}
+.screen.on{display:block;animation:screenIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(min(var(--i,0),6)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.h-title{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.3px;margin:6px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
+.sec-head h2{font-size:19px;font-weight:700}
+.link{border:0;background:none;color:var(--teal);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:4px 0}
+.link .ic{width:16px;height:16px;transition:transform .2s}
+.link:hover .ic{transform:translateX(4px)}
+.back{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px -6px rgba(40,70,70,.3);display:grid;place-items:center;cursor:pointer;margin:4px 0 14px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.back:hover{transform:translateX(-3px)}
+.back:active{transform:scale(.9)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:15px 24px;font:600 16px var(--font);cursor:pointer;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,background .2s,opacity .2s;isolation:isolate}
+.btn .ic{width:19px;height:19px;transition:transform .25s}
+.btn:hover .ic.arr{transform:translateX(5px)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 10px 22px -10px rgba(30,107,103,.85)}
+.btn-primary:hover{background:var(--teal-d);transform:translateY(-3px);box-shadow:0 16px 26px -12px rgba(30,107,103,.9)}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;z-index:-1}
+.btn-primary:hover::after{transform:translateX(120%)}
+.btn-soft{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 2px #CFE5E0}
+.btn-soft:hover{transform:translateY(-3px);background:#F1FAF7}
+.btn:active{transform:scale(.95)}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.btn[disabled]::after{display:none}
+.btn.block{width:100%}
+.btn.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 10px 22px -10px rgba(30,107,103,.85),0 0 0 0 rgba(30,107,103,.35)}70%,100%{box-shadow:0 10px 22px -10px rgba(30,107,103,.85),0 0 0 14px rgba(30,107,103,0)}}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none;z-index:-1}
+.btn-soft .rip{background:rgba(30,107,103,.18)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #F4B73F;outline-offset:3px}
+.skip{display:block;margin:14px auto 0;border:0;background:none;color:var(--muted);font:500 14.5px var(--font);cursor:pointer;padding:6px 10px}
+.skip:hover{color:var(--teal)}
+</style>
+
+  <div class="screens">
+    <section class="screen" id="s-home" aria-label="หน้าหลัก"></section>
+    <section class="screen" id="s-ask" aria-label="เลือกคำถาม"></section>
+    <section class="screen" id="s-share" aria-label="ส่งลิงก์"></section>
+    <section class="screen" id="s-friend" aria-label="ตอบในมุมเพื่อน"></section>
+    <section class="screen" id="s-results" aria-label="คำตอบจากเพื่อน"></section>
+    <section class="screen" id="s-mine" aria-label="ตั้งคำตอบ"></section>
+    <section class="screen" id="s-profile" aria-label="โปรไฟล์"></section>
+  </div>
+
+<style>
+.tabbar{position:sticky;bottom:0;margin-top:auto;z-index:5;padding:0 14px 14px}
+.tabbar.hide{display:none}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:28px;padding:8px;box-shadow:0 -6px 30px -14px rgba(40,70,70,.35),0 10px 30px -14px rgba(40,70,70,.3)}
+.tab{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font:500 12.5px var(--font);color:var(--muted);cursor:pointer;transition:color .25s}
+.tab .ic{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.tab:hover .ic{transform:translateY(-3px)}
+.tab.on{color:var(--teal);font-weight:600}
+.tab.on .ic{transform:translateY(-2px) scale(1.12)}
+.tab-ind{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/4);border-radius:20px;background:#E3F3EE;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.tabs[data-i="1"] .tab-ind{transform:translateX(100%)}
+.tabs[data-i="2"] .tab-ind{transform:translateX(200%)}
+.tabs[data-i="3"] .tab-ind{transform:translateX(300%)}
+.tabs[data-i="-1"] .tab-ind{opacity:0}
+.badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#FF7A7A;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+</style>
+
+  <nav class="tabbar" id="tabbar" aria-label="เมนูหลัก">
+    <div class="tabs" id="tabs" data-i="0">
+      <span class="tab-ind"></span>
+      <button class="tab on" data-act="go" data-to="home"><svg class="ic"><use href="#i-home"/></svg>หน้าหลัก</button>
+      <button class="tab" data-act="go" data-to="ask"><svg class="ic"><use href="#i-chat"/></svg>ถามเพื่อน</button>
+      <button class="tab" data-act="go" data-to="results"><svg class="ic"><use href="#i-book"/></svg>คำตอบ</button>
+      <button class="tab" data-act="go" data-to="profile"><svg class="ic"><use href="#i-user"/></svg>โปรไฟล์</button>
+    </div>
+  </nav>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<style>
+/* home */
+.hero{position:relative;border-radius:30px;overflow:hidden;min-height:196px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 16px 30px -18px rgba(70,110,100,.55)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero>*:not(svg){position:relative}
+.hero .hi{font-size:14.5px;color:#5A6F68;font-weight:500}
+.hero h1{font-size:25px;line-height:1.3;font-weight:700;margin:2px 0 6px;max-width:15em}
+.hero p{font-size:14px;color:#4E645F;max-width:15em}
+.hero .btn{align-self:flex-start;padding:12px 18px;font-size:15px}
+.play-dot{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.play-dot .ic{width:13px;height:13px;margin-left:1px}
+.sun{animation:spin 40s linear infinite;transform-origin:250px 100px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.feels{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.feel-mini{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 0;border-radius:18px;transition:transform .25s cubic-bezier(.3,1.7,.5,1),background .2s}
+.feel-mini:hover{transform:translateY(-5px) rotate(-4deg);background:rgba(255,255,255,.7)}
+.feel-mini:active{transform:scale(.9)}
+.feel-mini svg{width:46px;height:46px}
+.feel-mini b{font-size:15px;font-weight:700;line-height:1}
+.feel-mini span{font-size:11px;color:var(--muted);line-height:1.2}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qcard{position:relative;text-align:left;border:0;border-radius:26px;padding:16px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;overflow:hidden}
+.qcard:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 18px 26px -16px rgba(60,80,90,.45)}
+.qcard:active{transform:scale(.96)}
+.qcard.lav{background:var(--lav)}
+.qcard.mint{background:var(--mint)}
+.qcard .qi{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.75);display:grid;place-items:center;color:var(--teal)}
+.qcard h3{font-size:16.5px;font-weight:700;line-height:1.3;margin-top:12px}
+.qcard small{display:block;color:#5B7370;font-size:12.5px;margin-top:2px}
+.qcard .go{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--teal);transition:transform .25s}
+.qcard:hover .go{transform:translateX(3px)}
+.qcard .go .ic{width:17px;height:17px}
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:#fff;border-radius:24px;padding:12px 14px 12px 12px;box-shadow:0 8px 22px -16px rgba(60,80,80,.45);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}
+.row:hover{transform:translateX(4px) scale(1.01);box-shadow:0 14px 26px -16px rgba(60,80,80,.5)}
+.row:active{transform:scale(.97)}
+.row .th{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none}
+.row .th svg{width:40px;height:40px}
+.row .tx{flex:1;min-width:0}
+.row .tx b{display:block;font-weight:600;font-size:15.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .tx span{font-size:12.5px;color:var(--muted)}
+.row .pl{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;transition:transform .25s}
+.row:hover .pl{transform:scale(1.12)}
+.row .pl .ic{width:17px;height:17px}
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:#fff;border-radius:20px;padding:12px 10px;text-align:center;box-shadow:0 8px 20px -16px rgba(60,80,80,.5)}
+.stat b{display:block;font-size:22px;font-weight:700;color:var(--teal);line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+</style>
+
+<style>
+/* ask + feelings + friend */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 22px}
+.qopt{position:relative;border:0;border-radius:28px;padding:16px 14px 16px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:150px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;box-shadow:inset 0 0 0 0 var(--teal)}
+.qopt svg.fc{width:54px;height:54px;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.qopt:hover{transform:translateY(-4px)}
+.qopt:hover svg.fc{transform:rotate(-10deg) scale(1.08)}
+.qopt:active{transform:scale(.95)}
+.qopt b{font-size:15px;font-weight:600;line-height:1.35}
+.qopt .tick{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:#fff;color:#fff;display:grid;place-items:center;transform:scale(.8);transition:all .3s cubic-bezier(.3,1.8,.5,1);box-shadow:inset 0 0 0 2px rgba(30,59,58,.15)}
+.qopt .tick .ic{width:15px;height:15px;stroke-width:3;opacity:0}
+.qopt.sel{box-shadow:inset 0 0 0 3px var(--teal);animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+.qopt.sel .tick{background:var(--teal);transform:scale(1)}
+.qopt.sel .tick .ic{opacity:1}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin:26px 0}
+.fbtn{position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;padding:0;font:500 13.5px var(--font);color:var(--ink)}
+.fbtn svg{width:86px;height:86px;transition:transform .4s cubic-bezier(.3,1.8,.5,1),filter .3s;filter:drop-shadow(0 10px 10px rgba(60,80,80,.12))}
+.fbtn:hover svg{transform:translateY(-6px) rotate(-6deg) scale(1.05)}
+.fbtn:active svg{transform:scale(.9)}
+.fbtn.sel svg{transform:scale(1.12);filter:drop-shadow(0 0 0 #000) drop-shadow(0 12px 14px rgba(30,107,103,.35));animation:bounce .6s}
+.fbtn.sel{color:var(--teal);font-weight:700}
+.fbtn.sel::after{content:"";position:absolute;top:-6px;left:50%;margin-left:-47px;width:94px;height:94px;border-radius:38px;box-shadow:0 0 0 3px var(--teal);pointer-events:none;animation:ringIn .35s ease-out}
+@keyframes bounce{0%{transform:scale(1)}30%{transform:scale(.88)}60%{transform:scale(1.2) rotate(6deg)}100%{transform:scale(1.12)}}
+@keyframes ringIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.progress{display:flex;gap:8px;margin:4px 0 18px}
+.progress i{flex:1;height:8px;border-radius:4px;background:#EADFCB;overflow:hidden;position:relative}
+.progress i::after{content:"";position:absolute;inset:0;background:var(--teal);border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.3,1,.5,1)}
+.progress i.done::after{transform:scaleX(1)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.chip{border:0;border-radius:999px;padding:10px 18px;font:500 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s,color .2s,box-shadow .2s}
+.chip:hover{transform:translateY(-3px)}
+.chip:active{transform:scale(.92)}
+.chip .ic{width:15px;height:15px;stroke-width:3;display:none}
+.chip.sel{background:var(--teal)!important;color:#fff;animation:pop .4s cubic-bezier(.3,1.8,.5,1);box-shadow:0 8px 16px -8px rgba(30,107,103,.8)}
+.chip.sel .ic{display:block}
+.chip.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.field{display:block;margin:14px 0}
+.field span{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+.field textarea,.field input{width:100%;border:0;border-radius:20px;background:#fff;padding:14px 16px;font:400 15.5px var(--font);color:var(--ink);box-shadow:inset 0 0 0 2px #EEE3D1;transition:box-shadow .2s,transform .2s;resize:none}
+.field textarea:focus,.field input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--teal),0 8px 18px -12px rgba(30,107,103,.6);transform:translateY(-1px)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:22px;padding:14px 16px;margin:16px 0}
+.switch-row b{font-weight:600;font-size:15px;display:block}
+.switch-row small{color:var(--muted);font-size:12.5px}
+.sw{width:54px;height:32px;border-radius:16px;border:0;background:#DCD3C3;position:relative;cursor:pointer;flex:none;transition:background .3s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.sw[aria-checked="true"]{background:var(--teal)}
+.sw[aria-checked="true"]::after{transform:translateX(22px)}
+.sw:active::after{width:30px}
+.thanks{text-align:center;padding:30px 0 10px}
+.thanks svg{width:130px;height:130px;animation:bounce2 1.2s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce2{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.15) rotate(8deg)}100%{transform:scale(1)}}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;min-height:20px}
+/* share */
+.linkcard{background:#fff;border-radius:28px;padding:18px;box-shadow:0 14px 30px -20px rgba(60,80,80,.5);margin:18px 0}
+.linkbox{display:flex;align-items:center;gap:10px;background:#F6EFE2;border-radius:18px;padding:12px 14px;font-size:13.5px;color:var(--teal-d);word-break:break-all;line-height:1.4;margin-bottom:14px}
+.preview{background:var(--mint);border-radius:22px;border-bottom-left-radius:6px;padding:14px 16px;font-size:15px;line-height:1.5;margin-bottom:14px}
+.preview em{display:block;font-style:normal;font-size:12px;color:#587A6B;margin-bottom:4px}
+.pairs{display:grid;gap:12px}
+</style>
+
+<style>
+/* results + profile + toast + confetti */
+.sumcard{position:relative;border-radius:30px;padding:20px;background:linear-gradient(135deg,#E7DEFA,#D8EAFB);overflow:hidden;margin:16px 0 8px;box-shadow:0 16px 30px -20px rgba(80,80,150,.5)}
+.sumcard small{color:#5B6A86;font-size:13.5px}
+.sumcard .big{font-size:38px;font-weight:700;line-height:1.2;color:var(--teal-d);margin:2px 0}
+.sumcard p{font-size:14px;color:#4B5E7A}
+.sumcard .fc-big{position:absolute;right:14px;top:14px;width:84px;height:84px;animation:float 6s ease-in-out infinite}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:92px 1fr 40px;align-items:center;gap:10px;font-size:14px}
+.bar .tr{height:16px;border-radius:8px;background:#F1E8D8;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:8px;transition:width 1s cubic-bezier(.2,.9,.2,1)}
+.bar b{font-weight:600;text-align:right;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 10px;margin:0 -22px;padding-left:22px;padding-right:22px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fl{flex:none;scroll-snap-align:start;border:0;border-radius:999px;padding:9px 16px;background:#fff;font:500 14px var(--font);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:inset 0 0 0 2px #EEE3D1;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s,color .2s}
+.fl svg{width:22px;height:22px}
+.fl:hover{transform:translateY(-3px)}
+.fl:active{transform:scale(.93)}
+.fl.on{background:var(--teal);color:#fff;box-shadow:none}
+.msg{background:#fff;border-radius:26px;padding:16px;box-shadow:0 10px 24px -18px rgba(60,80,80,.5);display:flex;gap:12px;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.msg:hover{transform:translateY(-3px)}
+.msg>svg{width:46px;height:46px;flex:none}
+.msg .who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.msg .who b{color:var(--ink);font-weight:600;font-size:14.5px}
+.msg .q{font-size:12px;color:var(--teal);font-weight:600;margin-top:8px}
+.msg p{font-size:15px;line-height:1.5;text-wrap:pretty}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;border-radius:999px;padding:3px 10px;font-weight:500}
+.sample{font-size:10.5px;background:#FFF0C7;color:#8A6410;border-radius:6px;padding:1px 6px;font-weight:600}
+.empty{text-align:center;padding:36px 10px;color:var(--muted)}
+.empty svg{width:96px;height:96px;margin-bottom:10px}
+.pf{background:#fff;border-radius:30px;padding:22px;text-align:center;box-shadow:0 14px 30px -20px rgba(60,80,80,.5);margin-top:12px}
+.pf .big-av{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#FFD9DC,#E7DEFA 60%,#D8EAFB);display:grid;place-items:center;font:700 34px var(--font);color:var(--teal);animation:float 7s ease-in-out infinite}
+.toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14.5px;font-weight:500;opacity:0;pointer-events:none;transition:all .4s cubic-bezier(.3,1.5,.5,1);z-index:50;max-width:calc(100% - 40px);text-align:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cf{position:absolute;top:-14px;width:10px;height:14px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+</style>
+<style>
+.quizcard{background:#fff;border-radius:28px;padding:16px;margin:0 0 20px;box-shadow:0 12px 26px -18px rgba(60,80,80,.5)}
+.qz-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qz-h div{flex:1}.qz-h b{font-weight:700;font-size:16.5px}.qz-h small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.qblock{margin:20px 0}.qblock h3{font-size:16px;font-weight:600;line-height:1.4}
+.quizsum{display:flex;align-items:center;gap:14px;background:var(--yellow);border-radius:26px;padding:14px 18px;margin:12px 0 4px}
+.quizsum div{display:flex;flex-direction:column;line-height:1.3}.quizsum small{color:#7A6420;font-size:13px}.quizsum b{font-size:30px;color:var(--teal-d);line-height:1.2}.quizsum span{font-size:12.5px;color:#7A6420}
+.score{font-style:normal;font-size:10.5px;background:var(--yellow);color:#7A5A00;border-radius:6px;padding:1px 6px;font-weight:600}
+.scorebig{display:inline-block;background:var(--yellow);border-radius:999px;padding:6px 18px;font-weight:600;color:var(--teal-d);margin:2px 0 10px;animation:pop .6s .3s both cubic-bezier(.3,1.8,.5,1)}
+</style>
+
+<style>
+/* motion */
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.feel-mini svg,.row .th svg,.qopt svg.fc,.msg>svg,.fl svg{animation:bob 4s ease-in-out infinite}
+.feels .feel-mini:nth-child(2n) svg,.list .row:nth-child(2n) .th svg,.qgrid .qopt:nth-child(2n) svg.fc,.list .msg:nth-child(2n)>svg{animation-delay:-1.3s}
+.feels .feel-mini:nth-child(3n) svg,.qgrid .qopt:nth-child(3n) svg.fc{animation-delay:-2.4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-3deg)}}
+.fbtn svg{animation:bob 4.5s ease-in-out infinite}
+.fbtn:nth-child(2n) svg{animation-delay:-1.5s}.fbtn:nth-child(3n) svg{animation-delay:-3s}
+.fbtn.sel svg{animation:bounce .6s forwards}
+.cloud{animation:drift 11s ease-in-out infinite alternate}.cloud.c2{animation-duration:15s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(38px)}}
+.icon-btn svg{transform-origin:50% 10%;animation:ring 6s ease-in-out infinite}
+@keyframes ring{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(16deg)}92%{transform:rotate(-14deg)}95%{transform:rotate(8deg)}98%{transform:rotate(-4deg)}}
+.logo-mark{animation:wob 6s ease-in-out infinite}
+@keyframes wob{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(-10deg) scale(1.08)}98%{transform:rotate(6deg)}}
+.hero,.sumcard,.linkcard,.pf,.quizcard{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.hero svg.scene{transform:translate(var(--tx,0px),var(--ty,0px)) scale(1.06);transition:transform .25s ease-out}
+.bar .tr i{position:relative;overflow:hidden}
+.bar .tr i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s 1.2s infinite}
+@keyframes shine{to{transform:translateX(120%)}}
+.bgface{position:absolute;bottom:-90px;opacity:.55;animation:up linear infinite;will-change:transform}
+@keyframes up{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(24px,-30vh) rotate(10deg)}50%{transform:translate(-18px,-62vh) rotate(-8deg)}75%{transform:translate(20px,-92vh) rotate(8deg)}100%{transform:translate(0,-125vh) rotate(0)}}
+.tab.on .ic{animation:tabpop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes tabpop{0%{transform:translateY(0) scale(.8)}60%{transform:translateY(-6px) scale(1.25)}100%{transform:translateY(-2px) scale(1.12)}}
+.stat b{display:inline-block;animation:rise .6s both}
+.sw[aria-checked="true"]{animation:pop .4s}
+.btn-primary .play-dot{animation:beat 2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+</style>
+<style>
+.addq{background:#fff;border-radius:28px;padding:18px;margin:0 0 16px;box-shadow:0 12px 26px -18px rgba(60,80,80,.5)}
+.addq h2{font-size:17px;font-weight:700;margin-bottom:2px}
+.addrow{display:flex;gap:10px;margin-top:12px}
+.addrow input{flex:1;min-width:0;border:0;border-radius:999px;background:#FBF5EA;padding:13px 18px;font:400 15px var(--font);color:var(--ink);box-shadow:inset 0 0 0 2px #EEE3D1;transition:box-shadow .2s}
+.addrow input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--teal)}
+.addrow .btn{padding:12px 20px}
+.addq .chip{text-align:left;font-size:13.5px;padding:8px 14px}
+.clist{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--mint);border-radius:16px;padding:8px 8px 8px 14px;font-size:14px;animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+.crow .link{color:#B4474F}
+</style>
+<style>
+/* polish */
+input,textarea,select,button{font-family:var(--font)}
+.h-title{letter-spacing:0;line-height:1.35}.logo{letter-spacing:0}
+.stat b{display:block!important}
+.stat{display:flex;flex-direction:column;justify-content:center;gap:2px}
+.qcard .go{top:14px;bottom:auto;right:14px;width:32px;height:32px}
+.qcard h3,.qcard small{padding-right:4px}
+.opt{font-style:normal;font-weight:500;font-size:12px;color:var(--muted);background:#F3EBDC;border-radius:8px;padding:1px 8px;margin-left:6px}
+.msg p.free{background:#FFF4D9;border-radius:16px;padding:10px 14px;margin-top:6px}
+</style>
+<style>
+.qgh{font-size:15.5px;font-weight:700;color:var(--teal);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.qgh::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.qgrid.one{grid-template-columns:1fr;gap:10px;margin:0}
+.qgrid.one .qopt{flex-direction:row;align-items:center;min-height:0;padding:14px 52px 14px 14px;gap:14px;border-radius:24px}
+.qgrid.one .qopt svg.fc{width:44px;height:44px;flex:none}
+.qgrid.one .qopt b{font-size:14.5px;line-height:1.45}
+.qgrid.one .qopt .tick{top:50%;margin-top:-13px}
+.field.final{background:#FFF1CC;border-radius:26px;padding:16px;margin:20px 0 6px}
+.field.final span{font-size:15.5px;line-height:1.7}
+.opt{white-space:nowrap;display:inline-block;line-height:1.5}
+.field.final textarea{box-shadow:inset 0 0 0 2px #F3DFA6}
+</style>
+<style>
+/* question-play */
+.noanim .rise{animation:none!important}
+.selbar{position:sticky;top:10px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-radius:999px;padding:8px 8px 8px 18px;margin:14px 0 4px;box-shadow:0 10px 24px -14px rgba(40,70,70,.45);font-size:14.5px}
+.selbar b{color:var(--teal);font-size:19px}.selbar div{display:flex;gap:6px}
+.chipbtn{border:0;border-radius:999px;padding:8px 14px;background:var(--lav);font:600 13.5px var(--font);color:#5E4C93;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.chipbtn:hover{transform:translateY(-2px)}.chipbtn:active{transform:scale(.92)}
+.chipbtn .ic,.link.dicebtn .ic{width:16px;height:16px;transition:transform .5s}
+.chipbtn:hover .ic{transform:rotate(180deg)}
+.qgh{justify-content:space-between}.qgh span{display:flex;align-items:center;gap:8px}.qgh span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}.qgh::before{display:none}
+.qopt .qtx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.qt{font-style:normal;font-size:11.5px;color:#4F6B67;font-weight:500;background:rgba(255,255,255,.6);align-self:flex-start;border-radius:8px;padding:0 8px}
+.qa-top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px;gap:10px}
+.qa-n{font-size:14px;color:var(--muted);white-space:nowrap}.qa-n b{font-size:22px;color:var(--teal)}
+.qdots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.qd{width:10px;height:10px;border-radius:5px;background:#E6DBC6;transition:all .35s cubic-bezier(.3,1.5,.5,1)}
+.qd.cur{width:28px;background:var(--teal)}.qd.done{background:#B9DFC0}.qd.has{background:#4FAE8E}
+.qacard{position:relative;background:#fff;border-radius:34px;padding:26px 20px 22px;box-shadow:0 20px 40px -24px rgba(50,80,80,.55);margin-bottom:18px;animation:cardIn .6s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateX(70px) rotate(5deg) scale(.95)}to{opacity:1;transform:none}}
+.qatype{position:absolute;top:18px;right:18px;font-size:11.5px;font-weight:600;background:var(--lav);color:#5E4C93;border-radius:999px;padding:3px 12px}
+.qaface{display:block;margin:0 0 12px}
+.qa-title{font-size:21px;line-height:1.5;font-weight:700;margin-bottom:18px;text-wrap:pretty}
+.cnt{text-align:right;font-size:12px;color:var(--muted);margin:4px 6px 0}
+.qacard textarea{width:100%;border:0;border-radius:20px;background:#FBF5EA;padding:14px 16px;font:400 16px var(--font);color:var(--ink);box-shadow:inset 0 0 0 2px #EEE3D1;resize:none;transition:box-shadow .2s}
+.qacard textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--teal),0 10px 20px -14px rgba(30,107,103,.7)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.optbig{border:0;border-radius:20px;padding:16px 10px;font:600 15px var(--font);color:var(--ink);cursor:pointer;line-height:1.35;transition:transform .25s cubic-bezier(.3,1.8,.5,1),box-shadow .2s;animation:rise .5s backwards;animation-delay:calc(var(--i)*60ms)}
+.optbig:hover{transform:translateY(-4px) rotate(-1.5deg)}.optbig:active{transform:scale(.93)}
+.optbig.sel{box-shadow:inset 0 0 0 3px var(--teal),0 12px 20px -12px rgba(30,107,103,.7);transform:scale(1.05)}
+.scalebox{text-align:center}
+.sface svg{width:96px;height:96px;animation:bob 3s ease-in-out infinite}
+.snum{font-size:16px;color:var(--muted);margin:6px 0 14px}.snum b{display:inline-block;font-size:46px;color:var(--teal);line-height:1}
+.snum.bump b{animation:bump .3s}@keyframes bump{50%{transform:scale(1.35)}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:7px;outline:none;background:linear-gradient(90deg,var(--teal) var(--p,50%),#EADFCB var(--p,50%));cursor:pointer;margin:6px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:#fff;border:6px solid var(--teal);box-shadow:0 6px 14px -4px rgba(30,70,70,.5);transition:transform .2s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--teal)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+.hearts{display:flex;justify-content:center;gap:4px;margin:6px 0}
+.heart{border:0;background:none;padding:4px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.heart:hover{transform:scale(1.2) rotate(-6deg)}.heart:active{transform:scale(.85)}
+.hs{width:46px;height:46px;fill:#EADFCB;transition:fill .25s}
+.heart.on .hs{fill:#FF7C93}.heart.pop .hs{animation:heartpop .5s backwards}
+@keyframes heartpop{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.rlbl{text-align:center;font-weight:600;color:var(--teal);min-height:28px;margin-top:4px}
+.stk-h{margin:20px 0 10px;font-weight:600}
+.stks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:6px}
+.stk{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px var(--font);color:var(--ink);cursor:pointer;padding:0}
+.stk .sb{width:54px;height:54px;border-radius:20px;background:var(--c);display:grid;place-items:center;color:var(--teal-d);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.stk .sb .ic{width:26px;height:26px}.stk:hover .sb{transform:translateY(-5px) rotate(-8deg)}
+.stk.sel .sb{transform:scale(1.18) rotate(8deg);box-shadow:0 0 0 3px var(--teal);animation:wiggle .6s}
+@keyframes wiggle{20%{transform:scale(1.18) rotate(-12deg)}60%{transform:scale(1.18) rotate(14deg)}}
+.stk.sel{color:var(--teal);font-weight:700}
+.meter{position:relative;height:22px;border-radius:11px;background:#F1E8D8;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:11px;background:linear-gradient(90deg,#8FD39A,#FFD25E);transform-origin:left;animation:growx 1s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes growx{from{transform:scaleX(0)}}
+.meter b{position:absolute;right:10px;top:0;font-size:12px;line-height:22px}
+.mends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}
+.rhs{display:flex;gap:3px;margin-top:6px}.rh .hs{width:22px;height:22px}.rh.on .hs{fill:#FF7C93;animation:heartpop .5s backwards;animation-delay:calc(var(--i)*70ms)}
+.pickans{display:inline-block;background:var(--mint);border-radius:999px;padding:5px 16px;font-weight:600;font-size:14.5px;margin-top:6px}
+.msgfoot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;min-height:38px}
+.stkb{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 12px 4px 8px;font-size:12.5px;font-weight:600}.stkb .ic{width:16px;height:16px}
+.likebtn{border:0;background:#F6EFE2;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;margin-left:auto;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+.likebtn .hs{width:20px;height:20px;fill:#CFC3AE}.likebtn.on{background:#FFE3E8}.likebtn.on .hs{fill:#FF6F8A;animation:heartpop .5s}
+.likebtn:hover{transform:scale(1.15)}.likebtn:active{transform:scale(.85)}
+.msg.flash{animation:flash 1.8s}
+@keyframes flash{0%,100%{box-shadow:0 10px 24px -18px rgba(60,80,80,.5)}20%,60%{box-shadow:0 0 0 4px #F4B73F,0 18px 30px -14px rgba(244,183,63,.7);transform:scale(1.02)}}
+.dicebtn.spin .ic{transform:rotate(360deg)}
+</style>
+<style>
+/* answer-format picker */
+.fmtpanel{background:#fff;border-radius:22px;padding:12px 14px 14px;margin:-4px 8px 4px;box-shadow:0 14px 26px -18px rgba(50,80,80,.55);animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+.fmtlbl{font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:8px}
+.fmtrow{display:flex;flex-wrap:wrap;gap:6px}
+.fmtb{border:0;border-radius:999px;padding:7px 13px;background:#F3ECDD;font:500 13.5px var(--font);color:var(--ink);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s,color .2s}
+.fmtb:hover{transform:translateY(-2px)}.fmtb:active{transform:scale(.92)}
+.fmtb.on{background:var(--teal);color:#fff;box-shadow:0 8px 14px -8px rgba(30,107,103,.8)}
+.fmtfield{display:block;margin-top:12px}.fmtfield span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.fmtfield input{width:100%;border:0;border-radius:14px;background:#FBF5EA;padding:10px 14px;font:400 14.5px var(--font);color:var(--ink);box-shadow:inset 0 0 0 2px #EEE3D1}
+.fmtfield input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--teal)}
+.endrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qacard #qnote{margin-top:12px}
+.note{background:#FFF4D9;border-radius:14px;padding:8px 12px;margin-top:6px}
+.regen{margin-top:8px}
+.btnrow{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+.btnrow .btn{padding:15px 12px}
+</style>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var KEY='jaiphuean-v2';
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+/* ---------- data ---------- */
+var FEELS=[
+ {id:'happy',th:'สนุกด้วย',bg:'#C6EBBE',r:46,tint:'#EAF7E6'},
+ {id:'calm',th:'สบายใจ',bg:'#FFE28F',r:34,tint:'#FFF6D8'},
+ {id:'excited',th:'ตื่นเต้น',bg:'#FFC4CC',r:44,tint:'#FFEAEC'},
+ {id:'tired',th:'เหนื่อยใจ',bg:'#DCCFF7',r:40,tint:'#F0EAFC'},
+ {id:'sad',th:'เป็นห่วง',bg:'#BFDFF6',r:46,tint:'#E8F3FC'},
+ {id:'anxious',th:'อึดอัด',bg:'#FFCBAA',r:36,tint:'#FFEDE1'}
+];
+var TRAITS=['ใจดี','ตลก','ใจเย็น','ขี้เล่น','จริงจัง','เงียบขรึม','เกรงใจคน','มั่นใจ','อารมณ์ขึ้นลง','ห่วงใยคนอื่น'];
+var TCOL=['#DDF2D9','#FFEDB5','#D8EAFB','#FFD9DC','#E7DEFA','#FFE0CC','#E3F3EE','#FFE6A6','#EADCF5','#CFEFE4'];
+var QGROUPS=['ภาพรวมและนิสัย','จุดเด่นและมุมที่น่ารัก','จุดที่ต้องระวังหรือปรับปรุง','ความสัมพันธ์ของเรา','สนุกๆ ชวนเดา'];
+var TYPELBL={both:'เลือก+พิมพ์',text:'พิมพ์ตอบ',pick:'แตะเลือก',scale:'เลื่อนให้คะแนน',rate:'ให้หัวใจ'};
+var QS=[
+ {id:1,g:0,type:'text',th:'ถ้าเราเป็นสัตว์ จะเป็นตัวอะไร เพราะอะไร',c:['แมว','หมา','กระต่าย','แพนด้า','นากน้อย','สลอธ']},
+ {id:2,g:0,type:'text',th:'ครั้งแรกที่เจอกัน คิดว่าเราเป็นคนยังไง แล้วตอนนี้ต่างจากเดิมไหม'},
+ {id:3,g:0,type:'pick',th:'ในกลุ่มเพื่อน เราเป็นคนแบบไหน',o:['สายลุย','สายซัพพอร์ต','สายฮา','สายเงียบ','สายวางแผน','สายกินเก่ง']},
+ {id:10,g:0,type:'scale',th:'เราเป็นคนเปิดเผยแค่ไหน',e:['เก็บตัว','เปิดเผยสุดๆ']},
+ {id:11,g:0,type:'pick',th:'เรามีพลังงานแบบไหนมากกว่ากัน',o:['มนุษย์ตอนเช้า','มนุษย์ตอนดึก','แล้วแต่วัน','พลังหมดไว']},
+ {id:12,g:0,type:'text',th:'ถ้าพูดถึงเรา คำแรกที่ผุดขึ้นมาในหัวคืออะไร'},
+ {id:4,g:1,type:'text',th:'ข้อดีหรือนิสัยที่ชอบที่สุดในตัวเราคืออะไร'},
+ {id:5,g:1,type:'text',th:'เวลาเพื่อนมีเรื่องเครียดหรือเดือดร้อน เรามักจะช่วยยังไงบ่อยที่สุด'},
+ {id:6,g:1,type:'text',th:'มีโมเมนต์ไหนที่ทำให้รู้สึกว่าเราดูเท่ พึ่งพาได้ หรือน่ารักเป็นพิเศษไหม'},
+ {id:13,g:1,type:'rate',th:'เราใจดีแค่ไหน ให้กี่หัวใจ'},
+ {id:14,g:1,type:'scale',th:'เราตลกแค่ไหน',e:['เฉยๆ','ฮาสุดๆ']},
+ {id:15,g:1,type:'pick',th:'คนในกลุ่มมักพึ่งพาเราเรื่องอะไรมากที่สุด',o:['ฟังปัญหา','หาของกิน','ตัดสินใจ','ทำให้หัวเราะ','ช่วยวางแผน']},
+ {id:7,g:2,type:'text',th:'นิสัยไหนของเราที่บางทีแอบทำให้คนอื่นรำคาญหรือเข้าใจผิดได้ง่าย'},
+ {id:8,g:2,type:'text',th:'เวลาเราโกรธ เครียด หรือไม่โอเค อาการออกยังไงบ้าง'},
+ {id:9,g:2,type:'text',th:'ถ้ามีเรื่องหนึ่งที่อยากให้เราปรับหรือระวังไว้ เรื่องนั้นคืออะไร'},
+ {id:16,g:2,type:'pick',th:'เวลาเราไม่โอเค เรามักจะ...',o:['เงียบ','หงุดหงิด','หายไปพักใหญ่','พูดตรงๆ','ทำเป็นไม่เป็นไร']},
+ {id:17,g:2,type:'scale',th:'เรากังวลหรือเกรงใจคนอื่นมากแค่ไหน',e:['พูดตรงเลย','เกรงใจสุดๆ']},
+ {id:18,g:2,type:'scale',th:'เราตรงต่อเวลาแค่ไหน',e:['มาสายเสมอ','ตรงเป๊ะ']},
+ {id:19,g:3,type:'text',th:'ความทรงจำกับเราที่ยังจำได้ดีที่สุดคืออะไร'},
+ {id:20,g:3,type:'text',th:'ถ้าไม่มีเราในกลุ่ม คิดว่ากลุ่มจะขาดอะไรไป'},
+ {id:21,g:3,type:'rate',th:'เธอสบายใจเวลาอยู่กับเราแค่ไหน ให้กี่หัวใจ'},
+ {id:22,g:3,type:'pick',th:'เธอมองเราเป็นเพื่อนแบบไหน',o:['เพื่อนสนิทที่สุด','เพื่อนคู่คิด','เพื่อนร่วมก๊วน','อยากสนิทขึ้น']},
+ {id:23,g:3,type:'text',th:'อยากชวนเราไปทำอะไรด้วยกันมากที่สุด'},
+ {id:24,g:4,type:'pick',th:'ถ้าเราเป็นเครื่องดื่ม จะเป็นอะไร',o:['ชาเย็น','กาแฟดำ','น้ำเปล่า','ชานมไข่มุก','น้ำผลไม้ปั่น','โกโก้ร้อน']},
+ {id:25,g:4,type:'pick',th:'ถ้าเรามีพลังวิเศษ จะเป็นพลังอะไร',o:['อ่านใจคน','หยุดเวลา','บินได้','หายตัวได้','ย้อนเวลา']},
+ {id:26,g:4,type:'pick',th:'ถ้าเราเป็นฤดู จะเป็นฤดูอะไร',o:['ร้อน','ฝน','หนาว']},
+ {id:27,g:4,type:'text',th:'ถ้าเราได้เป็นอาชีพอะไรก็ได้ จะเหมาะกับอาชีพไหน'},
+ {id:28,g:4,type:'scale',th:'เราหัวเราะง่ายแค่ไหน',e:['จริงจังมาก','ขำง่ายสุดๆ']},
+ {id:29,g:4,type:'text',th:'ประโยคติดปากของเราคืออะไร'}
+];
+QS.forEach(function(q,i){q.face=FEELS[i%6].id});
+var STICKERS=[{id:'hug',th:'กอดๆ',ic:'heart',bg:'#FFD9DC'},{id:'fight',th:'สู้ๆ',ic:'star',bg:'#FFE8A3'},{id:'thx',th:'ขอบคุณ',ic:'sun',bg:'#DDF2D9'},{id:'miss',th:'คิดถึง',ic:'chat',bg:'#E7DEFA'},{id:'proud',th:'ภูมิใจ',ic:'leaf',bg:'#D8EAFB'}];
+var HEART='<svg viewBox="0 0 24 24" class="hs" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg>';
+var SAMPLES=[
+ {id:1,sample:1,feel:'happy',traits:['ใจดี','ตลก','ห่วงใยคนอื่น'],name:'มายด์',anon:false,msgs:{1:'อยู่ด้วยแล้วสบายใจมาก ฟังเก่ง ไม่ตัดสินใคร',5:'ตอนนี้คิดว่าเป็นเพื่อนที่ขาดไม่ได้เลย'},ago:'วันนี้'},
+ {id:2,sample:1,feel:'calm',traits:['ใจเย็น','เงียบขรึม'],name:'',anon:true,msgs:{1:'ดูนิ่งๆ แต่จริงๆ ขี้เล่นมากเวลาสนิทกัน',2:'ชอบที่ตั้งใจฟังเสมอ'},ago:'เมื่อวาน'},
+ {id:3,sample:1,feel:'excited',traits:['ขี้เล่น','มั่นใจ','ตลก'],name:'ต้น',anon:false,msgs:{1:'พลังบวกเยอะ เดินเข้ามาแล้วบรรยากาศดีขึ้นทันที',5:'อยากไปเที่ยวด้วยกันอีก'},ago:'2 วันก่อน'},
+ {id:4,sample:1,feel:'sad',traits:['เกรงใจคน','ใจดี'],name:'',anon:true,msgs:{3:'เกรงใจเกินไปหน่อย บอกเราตรงๆ ได้เลยนะ',5:'เป็นห่วงเสมอ อยากให้ดูแลตัวเองด้วย'},ago:'3 วันก่อน'},
+ {id:5,sample:1,feel:'happy',traits:['ใจดี','ใจเย็น','ตลก'],name:'แพรว',anon:false,msgs:{1:'อบอุ่นเหมือนบ้าน',2:'ใส่ใจเรื่องเล็กๆ ของเพื่อนเสมอ'},ago:'สัปดาห์ก่อน'}
+];
+[4,3,5,2,3].forEach(function(v,i){SAMPLES[i].score=v});
+[{1:'แมวสีส้ม ดูนิ่งๆ แต่อบอุ่นมาก',4:'อยู่ด้วยแล้วสบายใจมาก ไม่ตัดสินใคร',13:'5/5',14:'8/10',24:'ชานมไข่มุก'},{3:'สายซัพพอร์ต',8:'เงียบลงและไม่พูดอะไรสักพัก',10:'3/10',16:'เงียบ'},{1:'ลิง เพราะพลังเยอะและตลกมาก',6:'ตอนที่เราเป็นคนเริ่มชวนทุกคนไปเที่ยว',14:'9/10',25:'บินได้'},{7:'เกรงใจเกินไป บางทีเลยเข้าใจผิดว่าไม่อยากไป',9:'บอกตรงๆ ได้เลยนะ ไม่ต้องเกรงใจ',17:'8/10',22:'เพื่อนคู่คิด'},{2:'ตอนแรกคิดว่าเงียบ ตอนนี้รู้แล้วว่าขี้เล่นมาก',5:'ช่วยฟังและอยู่เป็นเพื่อนเสมอ',21:'5/5',26:'ฝน'}].forEach(function(m,i){SAMPLES[i].msgs=m;SAMPLES[i].sticker=['hug','thx',null,'fight','proud'][i]});
+SAMPLES[0].free='อยากบอกว่าดีใจที่ได้รู้จักนะ ขอบคุณที่อยู่ข้างกันเสมอ';SAMPLES[2].free='ไม่ต้องเปลี่ยนอะไรเลย เป็นแบบนี้แหละดีแล้ว';
+var QUIZ=[
+ {id:'a',th:'ถ้าได้วันหยุดยาว เราเลือกไปไหน',o:['ทะเล','ภูเขา','เมืองใหญ่','นอนอยู่บ้าน']},
+ {id:'b',th:'เวลาเครียด เราทำอะไรเป็นอย่างแรก',o:['กินของอร่อย','นอนหลับ','ระบายกับเพื่อน','อยู่คนเดียวเงียบๆ']},
+ {id:'c',th:'เราเป็นคนตื่นเช้าหรือนอนดึก',o:['ตื่นเช้า','นอนดึก','แล้วแต่วัน']},
+ {id:'d',th:'เพื่อนผิดนัด เราจะ',o:['ไม่ว่าอะไร','งอนนิดหน่อย','บอกตรงๆ','เก็บไว้ในใจ']},
+ {id:'e',th:'สิ่งที่เราให้ค่ามากที่สุด',o:['ความจริงใจ','ความสนุก','ความมั่นคง','อิสระ']}
+];
+function fresh(){return {name:'ฟ้าใส',anon:true,qs:[1,4,9],answers:JSON.parse(JSON.stringify(SAMPLES))}}
+var state;
+try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){state=null}
+if(!state||!state.answers){state=fresh()}
+state.quiz=state.quiz||{on:true,mine:{}};
+state.custom=state.custom||[];state.fmt=state.fmt||{};state.opts=state.opts||{};state.ends=state.ends||{};state.optr=state.optr||{};
+state.answers.forEach(function(a){if(a.sample){var s=SAMPLES.filter(function(x){return x.id===a.id})[0];if(s){a.msgs=JSON.parse(JSON.stringify(s.msgs));a.sticker=s.sticker||null}}});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+/* ---------- faces ---------- */
+function face(id,size,cls){
+  var f=FEELS.filter(function(x){return x.id===id})[0]||FEELS[0],ink='#27494A';
+  var s='fill="none" stroke="'+ink+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+  var eyes=id==='tired'?'<path d="M28 44q6 6 12 0M60 44q6 6 12 0" '+s+'/>':'<circle class="eye" cx="35" cy="44" r="4.5" fill="'+ink+'"/><circle class="eye" cx="65" cy="44" r="4.5" fill="'+ink+'"/>';
+  var m={
+   happy:'<path d="M35 58q15 15 30 0" '+s+'/>',
+   calm:'<path d="M38 62h24" '+s+'/>',
+   excited:'<path d="M34 56q16 24 32 0z" fill="'+ink+'" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="58" r="5" fill="#FF8FA0" opacity=".6"/><circle cx="76" cy="58" r="5" fill="#FF8FA0" opacity=".6"/>',
+   tired:'<path d="M42 64q8 4 16 0" '+s+'/>',
+   sad:'<path d="M36 66q14-13 28 0" '+s+'/>',
+   anxious:'<path d="M32 63q4-5 9 0t9 0t9 0t9 0" '+s+'/>'
+  }[id];
+  return '<svg viewBox="0 0 100 100" width="'+(size||64)+'" height="'+(size||64)+'" class="'+(cls||'')+'" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="'+f.r+'" fill="'+f.bg+'"/>'+eyes+m+'</svg>';
+}
+function feelOf(id){return FEELS.filter(function(x){return x.id===id})[0]}
+function ic(n,c){return '<svg class="ic '+(c||'')+'"><use href="#i-'+n+'"/></svg>'}
+function qOf(id){return QS.concat(state.custom).filter(function(x){return x.id===+id})[0]}
+function qName(id){var q=qOf(id);return q?q.th:''}
+function fmtOf(q){return state.fmt[q.id]||q.type||'text'}
+var ALT={
+1:[['หมี','นกฮูก','ปลาโลมา','เพนกวิน','แมวน้ำ','ช้าง']],
+2:[['ตอนแรกเงียบ ตอนนี้สนิทขึ้น','ตอนแรกดูเฉี่ยว ตอนนี้ใจดี','ไม่ต่างจากเดิมเลย','ตอนแรกไม่รู้จัก ตอนนี้ขาดไม่ได้'],['ดูนิ่งๆ แต่จริงๆ ขี้เล่น','ดูเกรงใจ แต่จริงๆ ตลก','ดูจริงจัง แต่จริงๆ อบอุ่น','เป็นตัวของตัวเองเสมอ']],
+3:[['ผู้นำกลุ่ม','คนใจดีของกลุ่ม','ตัวตลก','ผู้ฟังที่ดี','คนวางแผน','คนหาของกิน']],
+4:[['ใจดี','ฟังเก่ง','ตลก','ซื่อสัตย์','เชื่อถือได้','ให้กำลังใจเก่ง'],['ใส่ใจรายละเอียด','เป็นตัวของตัวเอง','มีน้ำใจ','ใจเย็น','จริงใจ','อบอุ่น']],
+5:[['ฟังเราระบาย','ให้คำแนะนำ','พาไปกินของอร่อย','อยู่เป็นเพื่อนเฉยๆ','ช่วยลงมือทำให้','ทำให้หัวเราะ'],['ส่งข้อความมาหา','โทรหา','ไปหาถึงที่','ให้กำลังใจ','ช่วยหาทางออก']],
+6:[['ตอนช่วยแก้ปัญหา','ตอนปกป้องเพื่อน','ตอนทำให้ทุกคนหัวเราะ','ตอนอยู่ข้างๆ ในวันแย่ๆ','ตอนเซอร์ไพรส์เพื่อน'],['ตอนตัดสินใจเด็ดขาด','ตอนเป็นตัวของตัวเอง','ตอนขอโทษก่อน','ตอนดูแลทุกคน','ตอนทำตัวเด็กๆ']],
+7:[['ตอบช้า','มาสาย','เงียบหาย','เกรงใจเกินไป','พูดตรงเกินไป','ลืมง่าย'],['ขี้งอน','ไม่บอกความรู้สึก','ตัดสินใจนาน','ยุ่งจนไม่มีเวลา','เก็บเรื่องไว้คนเดียว']],
+8:[['เงียบ','หงุดหงิดง่าย','หายไปพักใหญ่','พูดเสียงดัง','ร้องไห้','ทำเป็นไม่เป็นไร'],['กินเยอะขึ้น','นอนทั้งวัน','ทำงานหนักขึ้น','พูดประชด','ต้องการอยู่คนเดียว']],
+9:[['ตอบข้อความไวขึ้น','พูดความรู้สึกมากขึ้น','ตรงต่อเวลาขึ้น','ดูแลตัวเองมากขึ้น','เกรงใจน้อยลง'],['ใจเย็นลง','ปล่อยวางมากขึ้น','พักผ่อนให้พอ','บอกเมื่อต้องการความช่วยเหลือ','ไม่มีเลย ดีอยู่แล้ว']],
+10:[['เก็บตัวมาก','ค่อนข้างเก็บตัว','กลางๆ','ค่อนข้างเปิดเผย','เปิดเผยสุดๆ'],['เล่าเรื่องตัวเองน้อย','เล่าเฉพาะคนสนิท','เล่าเรื่อยๆ','เล่าทุกเรื่อง']],
+11:[['พลังเต็มตลอด','พลังขึ้นลงเร็ว','ต้องชาร์จบ่อย','ขึ้นอยู่กับคนรอบข้าง']],
+12:[['อบอุ่น','ตลก','ใจดี','มั่นใจ','เงียบ','พึ่งพาได้'],['เพื่อนสนิท','ขี้เล่น','น่ารัก','เท่','จริงใจ','คนดี']],
+13:[['ใจดีมาก','ใจดีค่อนข้างมาก','ใจดีพอสมควร','ใจดีเฉพาะคนสนิท'],['ใจดีที่สุดในกลุ่ม','ใจดีแต่ไม่ยอมใคร','ใจดีเกินไปบางที','ใจดีแบบมีขอบเขต']],
+14:[['ฮาสุดๆ','ตลกแบบนิ่งๆ','ตลกเฉพาะคนสนิท','ตลกโดยไม่ตั้งใจ','ไม่ค่อยตลก แต่น่ารัก'],['มุกแป้กแต่ขำ','ตลกแบบฉลาด','ตลกแบบเสียงดัง','ตลกด้วยท่าทาง']],
+15:[['ฟังเราระบาย','ขอคำปรึกษา','ขอยืมของ','ชวนไปเที่ยว','ขอกำลังใจ']],
+16:[['กินของอร่อย','ฟังเพลง','นอน','ออกไปเดิน','เล่นเกม']],
+17:[['เกรงใจมาก','เกรงใจพอสมควร','พูดตรงบ้าง','พูดตรงทุกเรื่อง'],['เกรงใจเฉพาะคนไม่สนิท','เกรงใจจนไม่ได้พูดความต้องการ','ไม่เกรงใจเลย','เกรงใจเกินเหตุ']],
+18:[['ตรงเวลาเสมอ','มาก่อนเวลา','สายนิดหน่อย','สายเป็นประจำ'],['ขึ้นอยู่กับนัด','ตรงเวลาถ้าเรื่องสำคัญ','บอกล่วงหน้าถ้าจะสาย','เวลาเป็นแค่ตัวเลข']],
+19:[['ตอนไปเที่ยวด้วยกัน','ตอนนั่งคุยกันดึกๆ','ตอนเจอเรื่องแย่ๆ ด้วยกัน','ตอนฉลองวันสำคัญ','ตอนครั้งแรกที่เจอกัน'],['ตอนกินข้าวด้วยกัน','ตอนหัวเราะไม่หยุด','ตอนช่วยกันทำอะไรสักอย่าง','ตอนร้องไห้ด้วยกัน']],
+20:[['เสียงหัวเราะ','คนฟังที่ดี','คนวางแผน','ความอบอุ่น','พลังบวก'],['คนตัดสินใจ','คนจัดการ','คนเชื่อมทุกคน','คนทำบรรยากาศดี']],
+21:[['สบายใจมาก','สบายใจ','ค่อนข้างสบายใจ','ยังต้องปรับตัวนิดหน่อย'],['เหมือนอยู่บ้าน','เป็นตัวเองได้เต็มที่','สบายใจเฉพาะบางเวลา','สบายใจที่สุดในกลุ่ม']],
+22:[['เพื่อนที่เชื่อใจได้','เพื่อนเที่ยว','เพื่อนปรึกษา','เพื่อนที่เติบโตมาด้วยกัน']],
+23:[['ไปเที่ยวทะเล','ไปกินของอร่อย','ไปคาเฟ่','ดูหนัง','ไปเดินเล่น','ไปเที่ยวต่างจังหวัด'],['เล่นเกม','ทำอาหารด้วยกัน','ไปคอนเสิร์ต','ไปปาร์ตี้','นั่งคุยกันเฉยๆ']],
+24:[['ลาเต้','ชาเขียว','น้ำมะนาว','โซดา','ชาไทย','สมูทตี้']],
+25:[['พลังรักษา','พลังทำให้ทุกคนหัวเราะ','พลังอ่านใจ','พลังยืดเวลา']],
+26:[['ใบไม้ผลิ','ใบไม้ร่วง','ฤดูหนาวที่อบอุ่น','ฤดูร้อนที่สดใส']],
+27:[['ครู','นักจิตวิทยา','เชฟ','ศิลปิน','ผู้กำกับ','นักเขียน'],['หมอ','นักบิน','ไกด์ทัวร์','นักร้อง','เจ้าของร้านคาเฟ่','นักธุรกิจ']],
+28:[['หัวเราะง่ายสุดๆ','ขำง่าย','ขำเป็นบางเรื่อง','หัวเราะยาก'],['หัวเราะเสียงดัง','หัวเราะเงียบๆ','ยิ้มแต่ไม่หัวเราะ','หัวเราะจนน้ำตาไหล']],
+29:[['ไม่เป็นไร','จริงดิ','โอเค','เดี๋ยวก่อน','ว้าย','ได้เลย'],['ช่างมัน','ไปกัน','เหนื่อย','หิว','ชิล']]
+};
+function heur(t){
+  if(/ใคร/.test(t))return [['ตัวเราเอง','เพื่อนสนิท','คนในครอบครัว','คนรู้ใจ','ไม่มีใครเลย']];
+  if(/ที่ไหน|ไปไหน|สถานที่/.test(t))return [['ทะเล','ภูเขา','คาเฟ่','เมืองใหญ่','ต่างประเทศ','บ้าน']];
+  if(/เมื่อไหร่|ตอนไหน|ช่วงไหน/.test(t))return [['ตอนเช้า','ตอนเย็น','ตอนดึก','วันหยุด','ตอนได้เจอกัน']];
+  if(/ทำไม|เพราะ/.test(t))return [['เพราะนิสัย','เพราะความทรงจำ','เพราะความรู้สึก','เพราะเคยผ่านอะไรมาด้วยกัน','ตอบยากเหมือนกัน']];
+  if(/กี่|แค่ไหน|มากน้อย/.test(t))return [['น้อยมาก','นิดหน่อย','ปานกลาง','ค่อนข้างมาก','มากที่สุด'],['แทบไม่เลย','บางครั้ง','บ่อยพอสมควร','บ่อยมาก','ตลอดเวลา']];
+  if(/ทำอะไร|ทำให้|ช่วย|อยากให้/.test(t))return [['ไปกินข้าวด้วยกัน','โทรคุยกัน','ชวนไปเที่ยว','ส่งข้อความหากัน','ฟังเรื่องของกันและกัน','ชมกันบ้าง']];
+  if(/ไหม|หรือเปล่า|หรือไม่|จริง/.test(t))return [['ใช่เลย','ค่อนข้างใช่','ไม่แน่ใจ','ไม่ค่อยใช่','ไม่ใช่'],['ใช่','บางครั้ง','ไม่ใช่']];
+  if(/อะไร|ยังไง|แบบไหน/.test(t))return [['ใจดี','ตลก','ใจเย็น','อบอุ่น','พึ่งพาได้','เป็นตัวของตัวเอง'],['ชอบ','ไม่ชอบ','เฉยๆ','อยากรู้เพิ่ม']];
+  return [['ดีมาก','ดี','เฉยๆ','ควรปรับ','ไม่แน่ใจ'],['เห็นด้วย','เห็นด้วยบางส่วน','ไม่เห็นด้วย','ยังไม่เคยคิด']];
+}
+function autoSets(q){var s=[],base=q.o||q.c;if(base)s.push(base);(ALT[q.id]||[]).forEach(function(x){s.push(x)});return s.length?s:heur(q.th)}
+function autoOpts(q,round){var s=autoSets(q);return s[(round||0)%s.length]}
+function optsOf(q){var o=state.opts[q.id];return (o&&o.length)?o:autoOpts(q,0)}
+function endsOf(q){return state.ends[q.id]||q.e||['น้อยที่สุด','มากที่สุด']}
+function fmtPanel(q){var cur=fmtOf(q),L=[['text','พิมพ์'],['pick','เลือก'],['both','เลือก+พิมพ์'],['scale','เลื่อนคะแนน'],['rate','หัวใจ']];
+  return '<div class="fmtpanel"><div class="fmtlbl">เพื่อนจะตอบข้อนี้แบบไหน</div><div class="fmtrow">'+L.map(function(f){return '<button class="fmtb'+(cur===f[0]?' on':'')+'" data-act="fmt" data-id="'+q.id+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div>'+
+  (cur==='pick'||cur==='both'?'<div class="fmtfield"><span>ตัวเลือกที่สร้างให้ตามคำถาม แก้ได้ คั่นด้วยเครื่องหมาย ,</span><input class="optin" type="text" data-oid="'+q.id+'" value="'+esc(optsOf(q).join(', '))+'"><button class="chipbtn dicebtn regen" data-act="regenopt" data-id="'+q.id+'">'+ic('dice')+'สร้างตัวเลือกใหม่</button></div>':'')+
+  (cur==='scale'?'<div class="fmtfield"><span>ชื่อปลายทั้งสองข้าง</span><div class="endrow"><input class="endin" type="text" data-eid="'+q.id+'" data-ei="0" maxlength="16" value="'+esc(endsOf(q)[0])+'"><input class="endin" type="text" data-eid="'+q.id+'" data-ei="1" maxlength="16" value="'+esc(endsOf(q)[1])+'"></div></div>':'')+'</div>'}
+function pnm(t,who){return t.replace(/เรา/g,state.name).replace(/เธอ/g,who||'เพื่อน')}
+function scaleFace(v){return v<=2?'tired':v<=4?'calm':v<=7?'happy':'excited'}
+function rateLbl(n){return ['แตะหัวใจได้เลย','เฉยๆ','พอใช้','ดี','ดีมาก','เต็มร้อย!'][n]}
+function stkBadge(id){var s=STICKERS.filter(function(x){return x.id===id})[0];return s?'<span class="stkb" style="background:'+s.bg+'">'+ic(s.ic)+s.th+'</span>':''}
+var IDEAS=['เรื่องที่เธออยากให้เรารู้ แต่ยังไม่เคยบอก','ครั้งที่เธอประทับใจเรามากที่สุด','ถ้าเราเป็นอาหาร จะเป็นอะไร','อะไรที่เราทำแล้วเธอหงุดหงิดเล็กๆ','เธออยากชวนเราไปเที่ยวที่ไหน','คำชมสั้นๆ ที่อยากบอกเรา'];
+function addCustom(text){text=(text||'').trim();if(!text){toast('พิมพ์คำถามก่อนนะ');return}if(state.custom.length>=6){toast('เพิ่มคำถามของเราเองได้ไม่เกิน 6 ข้อ');return}if(state.custom.some(function(c){return c.th===text})){toast('มีคำถามนี้แล้ว');return}var id=Date.now();state.custom.push({id:id,th:text.slice(0,60)});state.qs.push(id);save();keepScroll(function(){var el=$('#s-ask');el.innerHTML=viewAsk();el.classList.add('on')});toast('เพิ่มคำถามแล้ว')}
+
+/* ---------- stats ---------- */
+function traitStats(){
+  var map={};state.answers.forEach(function(a){a.traits.forEach(function(t){map[t]=(map[t]||0)+1})});
+  return Object.keys(map).map(function(k){return {t:k,n:map[k]}}).sort(function(a,b){return b.n-a.n});
+}
+function feelCounts(){var m={};FEELS.forEach(function(f){m[f.id]=0});state.answers.forEach(function(a){m[a.feel]=(m[a.feel]||0)+1});return m}
+function topFeel(){var m=feelCounts(),b=FEELS[0].id,v=-1;FEELS.forEach(function(f){if(m[f.id]>v){v=m[f.id];b=f.id}});return v>0?b:null}
+function greet(){var h=new Date().getHours();return h<11?'สวัสดีตอนเช้า':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ'}
+function link(){return location.href.split('#')[0]+'#friend'}
+function mineDone(){return QUIZ.every(function(q){return state.quiz.mine[q.id]!=null})}
+function hasQuiz(){return state.quiz.on&&mineDone()}
+function fsteps(){return ['name','feel','traits'].concat(hasQuiz()?['quiz']:[]).concat(state.qs.length?['qa']:[]).concat(['final'])}
+function quizBlock(q,i,val,act){return '<div class="qblock rise" style="--i:'+(i+3)+'"><h3>'+(i+1)+'. '+esc(act==='qpick'?pnm(q.th,F.nick||'เธอ'):q.th)+'</h3><div class="chips" style="margin:10px 0 0">'+q.o.map(function(o,j){var on=val===j;return '<button class="chip'+(on?' sel':'')+'" style="background:'+TCOL[(i+j)%10]+'" data-act="'+act+'" data-q="'+q.id+'" data-o="'+j+'" aria-pressed="'+on+'">'+ic('check')+o+'</button>'}).join('')+'</div></div>'}
+
+/* ---------- views ---------- */
+function viewHome(){
+  var a=state.answers,ts=traitStats(),c=feelCounts(),tf=topFeel();
+  var scene='<svg class="scene" viewBox="0 0 340 196" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3CF"/><stop offset=".55" stop-color="#FFDDBE"/><stop offset="1" stop-color="#D2EEE3"/></linearGradient></defs><rect width="340" height="196" fill="url(#sky)"/><g class="sun"><circle cx="250" cy="100" r="52" fill="#FFE9A5" opacity=".45"/><circle cx="250" cy="100" r="34" fill="#FFD36B"/></g><g class="cloud c1"><ellipse cx="60" cy="44" rx="26" ry="8" fill="#fff" opacity=".7"/><ellipse cx="78" cy="38" rx="16" ry="8" fill="#fff" opacity=".7"/></g><g class="cloud c2"><ellipse cx="190" cy="68" rx="20" ry="6" fill="#fff" opacity=".55"/></g><path d="M0 128Q60 98 122 124T252 118T340 108V196H0Z" fill="#A5D9BF"/><path d="M0 150Q80 124 160 150T340 140V196H0Z" fill="#62B89C"/><path d="M0 174Q100 156 200 174T340 168V196H0Z" fill="#2F8C7B"/><path d="M300 196c0-30 8-48 22-58 4 22-2 44-22 58zM318 196c2-22 12-36 26-42-2 18-10 34-26 42z" fill="#237A6B"/></svg>';
+  return ''+
+  '<p class="tagline rise" style="--i:0;padding-left:0">รู้จักตัวเองมากขึ้นผ่านสายตาเพื่อน</p>'+
+  '<div class="hero rise" style="--i:1">'+scene+
+    '<div><div class="hi">'+greet()+'</div><h1>'+esc(state.name)+', เพื่อนคิดกับเรายังไงนะ</h1><p>ส่งลิงก์ให้เพื่อนตอบแบบสบายๆ แล้วมาดูกัน</p></div>'+
+    '<button class="btn btn-primary pulse" data-act="go" data-to="ask"><span class="play-dot">'+ic('play')+'</span>เริ่มถามเพื่อน'+ic('arrow','arr')+'</button>'+
+  '</div>'+
+  '<div class="stat-strip rise" style="--i:2">'+
+    '<div class="stat"><b data-count="'+a.length+'">0</b><span>คำตอบ</span></div>'+
+    '<div class="stat"><b>'+(ts[0]?esc(ts[0].t):'-')+'</b><span>คำที่ถูกเลือกบ่อย</span></div>'+
+    '<div class="stat"><b data-count="'+state.qs.length+'">0</b><span>คำถามที่เลือก</span></div>'+
+  '</div>'+
+  '<div class="sec-head rise" style="--i:3"><h2>เพื่อนรู้สึกยังไงกับ'+esc(state.name)+'</h2><button class="link" data-act="go" data-to="results">ดูทั้งหมด'+ic('arrow')+'</button></div>'+
+  '<div class="feels rise" style="--i:4">'+FEELS.map(function(f){return '<button class="feel-mini" data-act="filterGo" data-f="'+f.id+'" aria-label="'+f.th+' '+c[f.id]+' คน">'+face(f.id,46)+'<b>'+c[f.id]+'</b><span>'+f.th+'</span></button>'}).join('')+'</div>'+
+  '<div class="sec-head rise" style="--i:5"><h2>ทางลัด</h2></div>'+
+  '<div class="quick rise" style="--i:6">'+
+    '<button class="qcard lav" data-act="go" data-to="ask"><span class="qi">'+ic('chat')+'</span><span><h3>ถามเพื่อน</h3><small>เลือกคำถาม ส่งลิงก์</small></span><span class="go">'+ic('arrow')+'</span></button>'+
+    '<button class="qcard mint" data-act="startFriend"><span class="qi">'+ic('leaf')+'</span><span><h3>ลองเป็นเพื่อน</h3><small>ดูมุมคนตอบ 1 นาที</small></span><span class="go">'+ic('arrow')+'</span></button>'+
+  '</div>'+
+  '<div class="sec-head rise" style="--i:7"><h2>คำตอบล่าสุด</h2><button class="link" data-act="go" data-to="results">ดูทั้งหมด'+ic('arrow')+'</button></div>'+
+  '<div class="list rise" style="--i:8">'+(a.length?a.slice(0,3).map(function(x){
+     var k=Object.keys(x.msgs).filter(function(z){return !/^\d+\/\d+$/.test(x.msgs[z])})[0],f=feelOf(x.feel);
+     return '<button class="row" data-act="go" data-to="results"><span class="th" style="background:'+f.tint+'">'+face(x.feel,40)+'</span><span class="tx"><b>'+esc(x.msgs[k]||x.free||x.traits.join(' · '))+'</b><span>'+(x.anon||!x.name?'ไม่ระบุชื่อ':esc(x.name))+' · '+esc(x.ago)+'</span></span><span class="pl">'+ic('play')+'</span></button>'
+   }).join(''):'<div class="empty">ยังไม่มีคำตอบ ลองส่งลิงก์ให้เพื่อนดูนะ</div>')+'</div>';
+}
+
+function viewAsk(){
+  var bg=['#DDF2D9','#FFF0BF','#FFDDE0','#E9E0FA','#D8EAFB','#FFE2D0'];
+  var left=IDEAS.filter(function(t){return !state.custom.some(function(c){return c.th===t})}).slice(0,4);
+  var n=0;function qCard(q){var on=state.qs.indexOf(q.id)>-1,i=n++;return '<button class="qopt rise'+(on?' sel':'')+'" style="--i:'+Math.min(i+3,8)+';background:'+bg[i%6]+'" data-act="qtoggle" data-id="'+q.id+'" aria-pressed="'+on+'">'+face(q.face,54,'fc')+'<span class="qtx"><b>'+esc(pnm(q.th))+'</b><em class="qt">'+TYPELBL[fmtOf(q)]+'</em></span><span class="tick">'+ic('check')+'</span></button>'+(on?fmtPanel(q):'')}
+  var gridHtml=QGROUPS.map(function(g,gi){return '<h2 class="qgh"><span>'+g+'</span><button class="link" data-act="grpall" data-g="'+gi+'">เลือกทั้งกลุ่ม</button></h2><div class="qgrid one">'+QS.filter(function(q){return q.g===gi}).map(qCard).join('')+'</div>'}).join('')+(state.custom.length?'<h2 class="qgh"><span>คำถามของเราเอง</span></h2><div class="qgrid one">'+state.custom.map(function(c,k){c.face=FEELS[(k+1)%6].id;return qCard(c)}).join('')+'</div>':'');
+  return ''+
+  '<button class="back rise" data-act="go" data-to="home" aria-label="ย้อนกลับ">'+ic('back')+'</button>'+
+  '<h1 class="h-title rise" style="--i:1">อยากรู้อะไร<br>จากเพื่อนบ้าง</h1>'+
+  '<p class="sub rise" style="--i:2">มี '+(QS.length+state.custom.length)+' คำถามให้เลือก มีทั้งพิมพ์ตอบ แตะเลือก เลื่อนให้คะแนน และให้หัวใจ ไม่ต้องเลือกครบ เลือกเท่าที่อยากรู้ และเพื่อนข้ามข้อที่ไม่อยากตอบได้ทุกข้อ</p>'+
+  '<div class="selbar rise" style="--i:3"><span>เลือกแล้ว <b id="selN">'+state.qs.length+'</b> ข้อ</span><div><button class="chipbtn dicebtn" data-act="askrand">'+ic('dice')+'สุ่ม 5 ข้อ</button><button class="chipbtn" data-act="askclear">ล้าง</button></div></div>'+
+  gridHtml+
+  '<div class="addq rise" style="--i:9"><h2>อยากให้เพื่อนตอบอะไรอีก</h2><p class="sub">พิมพ์คำถามของเราเอง หรือแตะไอเดียด้านล่าง</p><div class="addrow"><input type="text" id="customIn" maxlength="60" placeholder="เช่น เธออยากให้เราทำอะไรให้บ่อยขึ้น" aria-label="คำถามของเราเอง"><button class="btn btn-primary" data-act="addq" aria-label="เพิ่มคำถาม">เพิ่ม</button></div>'+
+    (left.length?'<div class="chips" style="margin:12px 0 0">'+left.map(function(t,i){return '<button class="chip" style="background:'+TCOL[i+2]+'" data-act="sugq" data-t="'+esc(t)+'">+ '+esc(t)+'</button>'}).join('')+'</div>':'')+
+    (state.custom.length?'<div class="clist">'+state.custom.map(function(c){return '<div class="crow"><span>'+esc(c.th)+'</span><button class="link" data-act="delq" data-id="'+c.id+'" aria-label="ลบคำถาม">ลบ</button></div>'}).join('')+'</div>':'')+
+  '</div>'+
+  '<div class="quizcard rise" style="--i:10"><div class="qz-h">'+face('excited',46)+'<div><b>ถามรู้ใจ</b><small>เพื่อนทายนิสัยเรา 5 ข้อ แล้วได้คะแนนรู้ใจ</small></div><button class="sw" role="switch" aria-label="เปิดถามรู้ใจ" aria-checked="'+state.quiz.on+'" data-act="quizon"></button></div><button class="btn btn-soft block" data-act="go" data-to="mine">'+(mineDone()?'แก้คำตอบของเรา':'ตั้งคำตอบของเรา')+ic('arrow','arr')+'</button></div>'+
+  '<button class="btn btn-primary block rise" style="--i:10" id="askNext" data-act="makeLink"'+(state.qs.length?'':' disabled')+'>สร้างลิงก์ถามเพื่อน'+ic('arrow','arr')+'</button>'+
+  '<p class="hint" id="askHint">'+(state.qs.length?'เลือกแล้ว '+state.qs.length+' ข้อ':'เลือกอย่างน้อย 1 ข้อ')+'</p>'+
+  '<button class="skip" data-act="go" data-to="home">ไว้ทีหลัง</button>';
+}
+
+function viewMine(){return '<button class="back rise" data-act="go" data-to="ask" aria-label="ย้อนกลับ">'+ic('back')+'</button><h1 class="h-title rise" style="--i:1">ตั้งคำตอบของเรา</h1><p class="sub rise" style="--i:2">ตอบตามจริง เพื่อนจะลองทายว่าเราตอบข้อไหน</p>'+QUIZ.map(function(q,i){return quizBlock(q,i,state.quiz.mine[q.id],'mineopt')}).join('')+'<button class="btn btn-primary block" style="margin-top:16px" data-act="minesave"'+(mineDone()?'':' disabled')+'>บันทึกคำตอบ'+ic('arrow','arr')+'</button>'}
+function viewShare(){
+  var msg='ช่วยตอบหน่อยนะ เธอคิดว่าเราเป็นคนยังไง แล้วคิดกับเรายังไง ตอบตรงๆ ได้เลย ไม่ระบุชื่อก็ได้ '+link();
+  return ''+
+  '<button class="back rise" data-act="go" data-to="ask" aria-label="ย้อนกลับ">'+ic('back')+'</button>'+
+  '<h1 class="h-title rise" style="--i:1">พร้อมส่งให้เพื่อนแล้ว</h1>'+
+  '<p class="sub rise" style="--i:2">คัดลอกข้อความนี้ไปวางในไลน์ ไอจี หรือกลุ่มเพื่อนได้เลย</p>'+
+  '<div class="linkcard rise" style="--i:3">'+
+    '<div class="preview"><em>ข้อความที่จะส่ง</em>ช่วยตอบหน่อยนะ เธอคิดว่าเราเป็นคนยังไง แล้วคิดกับเรายังไง ตอบตรงๆ ได้เลย ไม่ระบุชื่อก็ได้</div>'+
+    '<div class="linkbox" id="linkText">'+esc(link())+'</div>'+
+    '<button class="btn btn-primary block" data-act="copy" id="copyBtn" data-text="'+esc(msg)+'">'+ic('copy')+'<span>คัดลอกข้อความ</span></button>'+
+  '</div>'+
+  '<div class="pairs rise" style="--i:4">'+
+    '<button class="btn btn-soft block" data-act="startFriend">ลองตอบในมุมเพื่อน'+ic('arrow','arr')+'</button>'+
+    '<button class="btn btn-soft block" data-act="go" data-to="results">ดูคำตอบที่เข้ามา'+ic('arrow','arr')+'</button>'+
+  '</div>';
+}
+
+/* friend flow */
+var F={step:1,feel:null,traits:[],msgs:{},qi:0,notes:{},sticker:null,quiz:{},free:'',score:null,anon:true,nick:''};
+function resetF(){F={step:1,feel:null,traits:[],msgs:{},qi:0,notes:{},sticker:null,quiz:{},free:'',score:null,anon:state.anon,nick:''}}
+function inputFor(q){
+  var t=fmtOf(q),v=F.msgs[q.id],ts=q.type;
+  if(t==='pick'||t==='both'){var html='<div class="opts">'+optsOf(q).map(function(o,i){var on=v===o;return '<button class="optbig'+(on?' sel':'')+'" data-act="qopt" data-o="'+i+'" style="--i:'+i+';background:'+TCOL[(i+3)%10]+'" aria-pressed="'+on+'">'+esc(o)+'</button>'}).join('')+'</div>';
+    if(t==='both')html+='<textarea id="qnote" rows="3" maxlength="200" data-q="'+q.id+'" placeholder="อยากเล่าเพิ่ม พิมพ์ต่อได้เลย (ไม่บังคับ)">'+esc(F.notes[q.id]||'')+'</textarea>';return html}
+  if(t==='scale'){var m=/^(\d+)\//.exec(v||''),n=m?+m[1]:5,en=endsOf(q);return '<div class="scalebox"><div class="sface" id="sface">'+face(scaleFace(n),96)+'</div><div class="snum"><b id="sn">'+n+'</b><span>/10</span></div><input type="range" id="srange" min="0" max="10" step="1" value="'+n+'" data-q="'+q.id+'" style="--p:'+n*10+'%" aria-label="ให้คะแนน"><div class="ends"><span>'+esc(en[0])+'</span><span>'+esc(en[1])+'</span></div><p class="hint" id="shint">'+(v?'':'เลื่อนปุ่มกลมเพื่อตอบ')+'</p></div>'}
+  if(t==='rate'){var m2=/^(\d)\//.exec(v||''),r=m2?+m2[1]:0;return '<div class="hearts">'+[1,2,3,4,5].map(function(k){return '<button class="heart'+(k<=r?' on':'')+'" data-act="qheart" data-n="'+k+'" aria-label="'+k+' หัวใจ">'+HEART+'</button>'}).join('')+'</div><p class="rlbl" id="rlbl">'+rateLbl(r)+'</p>'}
+  var cur=v||'';return '<textarea id="qtext" rows="4" maxlength="200" data-q="'+q.id+'" placeholder="พิมพ์ที่นี่ ข้ามได้ถ้าไม่อยากตอบ">'+esc(cur)+'</textarea><div class="cnt"><span><b id="cn">'+cur.length+'</b>/200</span></div>'+(q.c?'<div class="chips" style="margin:6px 0 0">'+q.c.map(function(c,i){return '<button class="chip" style="background:'+TCOL[i+1]+'" data-act="qchip" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>':'');
+}
+function qLabel(){var ids=state.qs,i=Math.min(F.qi,ids.length-1),has=!!F.msgs[ids[i]]||!!F.notes[ids[i]],last=i===ids.length-1;return last?'ไปข้อสุดท้าย':'ต่อไป'}
+function updateQBtn(){var l=$('#qlbl'),b=$('#qnext'),ids=state.qs,i=Math.min(F.qi,ids.length-1);if(l)l.textContent=qLabel();if(b)b.disabled=!(F.msgs[ids[i]]||F.notes[ids[i]])}
+function viewQA(){
+  var ids=state.qs,i=Math.min(F.qi,ids.length-1),q=qOf(ids[i]),t=fmtOf(q);
+  var dots=ids.map(function(x,k){return '<i class="qd'+(k===i?' cur':k<i?' done':'')+((F.msgs[x]||F.notes[x])&&k!==i?' has':'')+'"></i>'}).join('');
+  return '<div class="qa-top"><span class="qa-n">ข้อ <b>'+(i+1)+'</b> จาก '+ids.length+'</span><div class="qdots">'+dots+'</div></div>'+
+  '<div class="qacard" data-t="'+t+'"><div class="qatype">'+TYPELBL[t]+'</div>'+face(q.face,76,'qaface')+'<h1 class="qa-title">'+esc(pnm(q.th,F.nick||'เธอ'))+'</h1>'+inputFor(q)+'</div>'+
+  '<div class="btnrow"><button class="btn btn-soft" data-act="qskip">ข้ามข้อนี้</button><button class="btn btn-primary" data-act="qnext" id="qnext"'+((F.msgs[q.id]||F.notes[q.id])?'':' disabled')+'><span id="qlbl">'+qLabel()+'</span>'+ic('arrow','arr')+'</button></div><p class="hint">ข้อไหนไม่อยากตอบ กดข้ามได้เลย ไม่ต้องบอกเหตุผล</p><button class="skip" data-act="qprev">ย้อนกลับ</button>';
+}
+function ansHtml(k,v,note,fm){
+  var q=qOf(k),t=fm||(q&&q.type)||'text',lbl='<div class="q">'+esc(pnm(qName(k)||'คำถามของเรา'))+'</div>',m=v?/^(\d+)\/(\d+)$/.exec(v):null,out=lbl;
+  if(v){
+    if(t==='scale'&&m){var en=endsOf(q||{});out+='<div class="meter"><i style="width:'+(+m[1]/+m[2]*100)+'%"></i><b>'+m[1]+'/'+m[2]+'</b></div><div class="mends"><span>'+esc(en[0])+'</span><span>'+esc(en[1])+'</span></div>'}
+    else if(t==='rate'&&m){var s='';for(var i=1;i<=+m[2];i++)s+='<span class="rh'+(i<=+m[1]?' on':'')+'" style="--i:'+i+'">'+HEART+'</span>';out+='<div class="rhs">'+s+'</div>'}
+    else if(t==='pick'||t==='both'){out+='<span class="pickans">'+esc(v)+'</span>'}
+    else out+='<p>'+esc(v)+'</p>';
+  }
+  if(note)out+='<p class="note">'+esc(note)+'</p>';
+  return out;
+}
+function viewFriend(){
+  var nm=esc(state.name),who=esc(F.nick||'เธอ'),out='',steps=fsteps(),s=F.step,kind=s>steps.length?'done':steps[s-1];
+  if(kind!=='done'){out+='<div class="progress rise" aria-label="ขั้นตอนที่ '+s+' จาก '+steps.length+'">'+steps.map(function(x,n){return '<i class="'+(n+1<=s?'done':'')+'"></i>'}).join('')+'</div>'}
+  if(kind==='name'){
+    out+='<h1 class="h-title rise" style="--i:1">ก่อนเริ่ม<br>ขอรู้จักชื่อเล่นหน่อย</h1><p class="sub rise" style="--i:2">'+nm+' อยากรู้ว่าคุณคิดยังไงกับเขา ใส่ชื่อเล่นไว้ คำถามจะเรียกชื่อคุณแทนคำว่าเธอ ข้ามได้</p>'+
+    '<div class="rise" style="--i:3;text-align:center;margin:18px 0 6px">'+face('happy',104,'qaface')+'</div>'+
+    '<label class="field rise" style="--i:4"><span>ชื่อเล่นของเธอ</span><input type="text" id="nick" maxlength="14" autocomplete="off" placeholder="เช่น มายด์" value="'+esc(F.nick)+'"></label>'+
+    '<p class="hint">ตอนส่งคำตอบ เลือกได้ว่าจะให้ '+nm+' เห็นชื่อนี้หรือไม่ระบุชื่อ</p>'+
+    '<button class="btn btn-primary block" data-act="fnext">ต่อไป'+ic('arrow','arr')+'</button><button class="skip" data-act="go" data-to="home">ออกก่อน</button>';
+  }else if(kind==='feel'){
+    out+='<h1 class="h-title rise" style="--i:1">เวลาอยู่กับ '+nm+'<br>'+who+'รู้สึกยังไง</h1><p class="sub rise" style="--i:2">เลือกหน้าที่ตรงกับความรู้สึกมากที่สุด คำตอบไม่มีถูกผิด</p>'+
+    '<div class="fgrid">'+FEELS.map(function(f,i){return '<button class="fbtn rise'+(F.feel===f.id?' sel':'')+'" style="--i:'+(i+3)+'" data-act="fpick" data-id="'+f.id+'" aria-pressed="'+(F.feel===f.id)+'">'+face(f.id,86)+f.th+'</button>'}).join('')+'</div>'+
+    '<button class="btn btn-primary block" data-act="fnext"'+(F.feel?'':' disabled')+'>ต่อไป'+ic('arrow','arr')+'</button>'+
+    '<button class="skip" data-act="go" data-to="home">ออกก่อน</button>';
+  }else if(kind==='traits'){
+    out+='<h1 class="h-title rise" style="--i:1">'+nm+' เป็นคนยังไง<br>ในสายตา'+who+'</h1><p class="sub rise" style="--i:2">แตะเลือกได้ไม่เกิน 4 คำ</p>'+
+    '<div class="chips">'+TRAITS.map(function(t,i){var on=F.traits.indexOf(t)>-1;return '<button class="chip rise'+(on?' sel':'')+'" style="--i:'+(i+2)+';background:'+TCOL[i]+'" data-act="ftrait" data-t="'+t+'" aria-pressed="'+on+'">'+ic('check')+t+'</button>'}).join('')+'</div>'+
+    '<p class="hint">เลือกแล้ว '+F.traits.length+' จาก 4</p>'+
+    '<button class="btn btn-primary block" data-act="fnext"'+(F.traits.length?'':' disabled')+'>ต่อไป'+ic('arrow','arr')+'</button>'+
+    '<button class="skip" data-act="fprev">ย้อนกลับ</button>';
+  }else if(kind==='quiz'){
+    out+='<h1 class="h-title rise" style="--i:1">ทายใจ '+nm+'<br>'+who+'รู้ใจแค่ไหน</h1><p class="sub rise" style="--i:2">ลองเดาว่า '+nm+' จะตอบข้อไหน ข้อไหนไม่แน่ใจ ข้ามได้ แตะซ้ำเพื่อยกเลิก</p>'+QUIZ.map(function(q,i){return quizBlock(q,i,F.quiz[q.id],'qpick')}).join('')+
+    '<button class="btn btn-primary block" data-act="fnext">'+(Object.keys(F.quiz).length?'ต่อไป':'ข้ามส่วนนี้')+ic('arrow','arr')+'</button><button class="skip" data-act="fprev">ย้อนกลับ</button>';
+  }else if(kind==='qa'){
+    out+=viewQA();
+  }else if(kind==='final'){
+    out+='<h1 class="h-title rise" style="--i:1">ก่อนส่งคำตอบ</h1><p class="sub rise" style="--i:2">เหลืออีกนิดเดียว ฝากความในใจและสติกเกอร์ถึง '+nm+'</p>'+
+    '<label class="field final rise" style="--i:3"><span>สุดท้ายนี้แล้ว อยากฝากบอก '+nm+' ว่า... <i class="opt">ไม่บังคับ</i></span><textarea rows="5" maxlength="500" id="free" placeholder="พิมพ์ความในใจตรงนี้ จะขอบคุณ ขอโทษ หรืออะไรก็ได้">'+esc(F.free)+'</textarea></label>'+
+    '<div class="stk-h rise" style="--i:4">ส่งสติกเกอร์ให้ '+nm+' <i class="opt">ไม่บังคับ</i></div><div class="stks rise" style="--i:5">'+STICKERS.map(function(s){return '<button class="stk'+(F.sticker===s.id?' sel':'')+'" data-act="stk" data-id="'+s.id+'" style="--c:'+s.bg+'"><span class="sb">'+ic(s.ic)+'</span>'+s.th+'</button>'}).join('')+'</div>'+
+    '<div class="switch-row"><div><b>ไม่ระบุชื่อ</b><small>'+nm+' จะไม่เห็นว่าใครตอบ</small></div><button class="sw" role="switch" aria-label="ไม่ระบุชื่อ" aria-checked="'+F.anon+'" data-act="fanon"></button></div>'+
+    '<button class="btn btn-primary block" data-act="fsend">ส่งคำตอบ'+ic('arrow','arr')+'</button>'+
+    '<button class="skip" data-act="fprev">ย้อนกลับ</button>';
+  }else{
+    out+='<div class="thanks rise">'+face(F.feel||'happy',130)+'<h1 class="h-title" style="margin-top:18px">ขอบคุณที่ตอบนะ</h1>'+(F.score!=null?'<p class="scorebig">'+who+'รู้ใจ '+nm+' '+F.score+' จาก '+(F.qn||5)+' ข้อ</p>':'')+'<p class="sub">คำตอบถูกเก็บไว้ในเครื่องนี้แล้ว ลองไปดูว่าผลออกมายังไง</p></div>'+
+    '<div class="pairs" style="margin-top:22px"><button class="btn btn-primary block" data-act="go" data-to="results">ดูผลลัพธ์ของ '+nm+ic('arrow','arr')+'</button><button class="btn btn-soft block" data-act="startFriend">ตอบอีกรอบ</button></div>';
+  }
+  return out;
+}
+
+var FIL='all';
+function viewResults(){
+  var a=state.answers,ts=traitStats(),n=a.length;
+  if(!n){return '<h1 class="h-title rise">คำตอบจากเพื่อน</h1><div class="empty rise">'+face('calm',96)+'<p>ยังไม่มีใครตอบ<br>ส่งลิงก์ให้เพื่อนก่อนนะ</p><br><button class="btn btn-primary" data-act="go" data-to="ask">ถามเพื่อน'+ic('arrow','arr')+'</button></div>'}
+  var top=ts[0],tf=topFeel(),c=feelCounts(),sc=a.filter(function(x){return x.score!=null}),avg=sc.length?Math.round(sc.reduce(function(s,x){return s+x.score},0)/Math.max(1,sc.reduce(function(s,x){return s+(x.qn||5)},0))*100):0;
+  var list=a.filter(function(x){return FIL==='all'||x.feel===FIL});
+  return ''+
+  '<h1 class="h-title rise">คำตอบจากเพื่อน</h1><p class="sub rise" style="--i:1">จากเพื่อน '+n+' คน</p>'+
+  '<div class="sumcard rise" style="--i:2"><small>ในสายตาเพื่อน '+esc(state.name)+' คือ</small><div class="big">'+esc(top.t)+'</div><p>'+top.n+' จาก '+n+' คนเลือกคำนี้ และเพื่อนส่วนใหญ่รู้สึก “'+feelOf(tf).th+'” เวลาอยู่กับ'+esc(state.name)+'</p>'+face(tf,84,'fc-big')+'</div>'+
+  (sc.length?'<div class="quizsum rise" style="--i:3">'+face('excited',54)+'<div><small>คะแนนรู้ใจเฉลี่ย</small><b>'+avg+'%</b><span>จากเพื่อน '+sc.length+' คนที่ร่วมทาย</span></div></div>':'')+
+  '<div class="sec-head rise" style="--i:3"><h2>คำที่เพื่อนเลือก</h2></div>'+
+  '<div class="bars rise" style="--i:4">'+ts.slice(0,6).map(function(x){var i=TRAITS.indexOf(x.t),p=Math.round(x.n/n*100);return '<div class="bar"><span>'+esc(x.t)+'</span><div class="tr"><i data-w="'+p+'" style="background:'+(['#8FD39A','#FFD25E','#8DBFF0','#FF9FAD','#B79CF0','#FFB187'][ts.indexOf(x)%6])+'"></i></div><b>'+p+'%</b></div>'}).join('')+'</div>'+
+  '<div class="sec-head rise" style="--i:5"><h2>ข้อความจากเพื่อน</h2><button class="link dicebtn" data-act="randmsg">'+ic('dice')+'สุ่มอ่าน</button></div>'+
+  '<div class="filters rise" style="--i:6" role="tablist"><button class="fl'+(FIL==='all'?' on':'')+'" data-act="filter" data-f="all">ทั้งหมด '+n+'</button>'+FEELS.filter(function(f){return c[f.id]>0}).map(function(f){return '<button class="fl'+(FIL===f.id?' on':'')+'" data-act="filter" data-f="'+f.id+'">'+face(f.id,22)+f.th+' '+c[f.id]+'</button>'}).join('')+'</div>'+
+  '<div class="list">'+list.map(function(x,i){
+    var nts=x.notes||{},keys=Object.keys(Object.assign({},x.msgs,nts)).filter(function(k){return x.msgs[k]||nts[k]});
+    return '<article class="msg rise" style="--i:'+(i+7)+'">'+face(x.feel,46)+'<div style="min-width:0;flex:1"><div class="who"><b>'+(x.anon||!x.name?'ไม่ระบุชื่อ':esc(x.name))+'</b><span>'+esc(x.ago)+(x.score!=null?' <i class="score">รู้ใจ '+x.score+'/'+(x.qn||5)+'</i>':'')+(x.sample?' <i class="sample">ตัวอย่าง</i>':'')+'</span></div>'+
+    keys.map(function(k){return ansHtml(k,x.msgs[k],nts[k],(x.fm||{})[k])}).join('')+
+    (x.free?'<div class="q">สุดท้ายนี้ อยากฝากบอก</div><p class="free">'+esc(x.free)+'</p>':'')+
+    '<div class="tags">'+x.traits.map(function(t){var i=TRAITS.indexOf(t);return '<span class="tag" style="background:'+(TCOL[i]||'#eee')+'">'+esc(t)+'</span>'}).join('')+'</div><div class="msgfoot">'+(x.sticker?stkBadge(x.sticker):'')+'<button class="likebtn'+(x.liked?' on':'')+'" data-act="like" data-id="'+x.id+'" aria-label="ถูกใจข้อความนี้">'+HEART+'</button></div></div></article>'
+  }).join('')+'</div>';
+}
+
+function viewProfile(){
+  var n=state.answers.length,real=state.answers.filter(function(x){return !x.sample}).length;
+  return ''+
+  '<h1 class="h-title rise">โปรไฟล์</h1>'+
+  '<div class="pf rise" style="--i:1"><div class="big-av" id="bigAv">'+esc(state.name.charAt(0)||'?')+'</div><b style="font-size:20px">'+esc(state.name)+'</b><p class="sub">ข้อมูลทั้งหมดเก็บในเครื่องนี้เท่านั้น</p></div>'+
+  '<label class="field rise" style="--i:2"><span>ชื่อที่ให้เพื่อนเห็น</span><input type="text" id="nameIn" maxlength="16" value="'+esc(state.name)+'" placeholder="ชื่อเล่นของเรา"></label>'+
+  '<div class="switch-row rise" style="--i:3"><div><b>ตอบแบบไม่ระบุชื่อเป็นค่าเริ่มต้น</b><small>ใช้ตอนลองเป็นเพื่อน</small></div><button class="sw" role="switch" aria-label="ไม่ระบุชื่อเป็นค่าเริ่มต้น" aria-checked="'+state.anon+'" data-act="defanon"></button></div>'+
+  '<div class="stat-strip rise" style="--i:4"><div class="stat"><b>'+n+'</b><span>คำตอบทั้งหมด</span></div><div class="stat"><b>'+real+'</b><span>ที่ตอบจริง</span></div><div class="stat"><b>'+state.qs.length+'</b><span>คำถาม</span></div></div>'+
+  '<div class="pairs rise" style="--i:5;margin-top:20px"><button class="btn btn-soft block" data-act="resetSample">กลับไปใช้ข้อมูลตัวอย่าง</button><button class="btn btn-soft block" data-act="clearAll">ล้างคำตอบทั้งหมด</button></div>';
+}
+
+/* ---------- router ---------- */
+var VIEWS={home:viewHome,ask:viewAsk,mine:viewMine,share:viewShare,friend:viewFriend,results:viewResults,profile:viewProfile};
+var TABIDX={home:0,ask:1,mine:1,share:1,results:2,profile:3,friend:-1};
+var cur='home';
+function route(){
+  var h=(location.hash||'').replace('#','');
+  if(!VIEWS[h])h='home';
+  if(h==='friend'&&cur!=='friend'&&F.step>fsteps().length)resetF();
+  show(h);
+}
+function show(h){
+  cur=h;
+  $$('.screen').forEach(function(s){s.classList.remove('on')});
+  var el=$('#s-'+h);el.innerHTML=VIEWS[h]();void el.offsetWidth;el.classList.add('on');
+  var t=$('#tabs');t.setAttribute('data-i',TABIDX[h]);
+  $$('.tab',t).forEach(function(b,i){b.classList.toggle('on',i===TABIDX[h])});
+  $('#tabbar').classList.toggle('hide',h==='friend');
+  $('#topbar').style.display=h==='friend'?'none':'';
+  $('#avatarBtn').textContent=state.name.charAt(0)||'?';
+  window.scrollTo({top:0,behavior:'smooth'});
+  after(el);
+}
+function after(el){
+  $$('[data-count]',el).forEach(function(n){
+    var to=+n.dataset.count,t0=performance.now();
+    (function tick(t){var p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);n.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(tick)})(t0);
+  });
+  setTimeout(function(){$$('.bar i[data-w]',el).forEach(function(b){b.style.width=b.dataset.w+'%'})},150);
+}
+function go(to){if(location.hash==='#'+to){show(to)}else{location.hash=to}}
+window.addEventListener('hashchange',route);
+
+/* ---------- actions ---------- */
+var tt;
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2400)}
+function confetti(){
+  var box=$('#confetti'),cols=['#FFD36B','#FF9FAD','#8FD39A','#8DBFF0','#B79CF0','#FFB187'];
+  for(var i=0;i<46;i++){var s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'%';s.style.background=cols[i%6];s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.animationDelay=(Math.random()*.4)+'s';s.style.width=(7+Math.random()*7)+'px';box.appendChild(s)}
+  setTimeout(function(){box.innerHTML=''},3800);
+}
+function redraw(){show(cur)}
+function keepScroll(fn){var y=window.scrollY;fn();window.scrollTo(0,y)}
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t||t.disabled)return;
+  var a=t.dataset.act;
+  if(a==='go'){go(t.dataset.to)}
+  else if(a==='filterGo'){FIL=t.dataset.f;go('results');if(cur==='results')redraw()}
+  else if(a==='filter'){FIL=t.dataset.f;keepScroll(function(){var el=$('#s-results');el.innerHTML=viewResults();el.classList.add('on');after(el)})}
+  else if(a==='qtoggle'){
+    var id=+t.dataset.id,i=state.qs.indexOf(id);
+    if(i>-1)state.qs.splice(i,1);else state.qs.push(id);
+    state.qs.sort(function(a,b){return a-b});save();
+    t.classList.toggle('sel',i===-1);t.setAttribute('aria-pressed',i===-1);
+    var b=$('#askNext');b.disabled=!state.qs.length;$('#selN').textContent=state.qs.length;redrawAsk();$('#askHint').textContent=state.qs.length?'เลือกแล้ว '+state.qs.length+' ข้อ':'เลือกอย่างน้อย 1 ข้อ';
+  }
+  else if(a==='makeLink'){go('share');confetti()}
+  else if(a==='copy'){
+    var txt=t.dataset.text,done=function(){var s=$('span',t);s.textContent='คัดลอกแล้ว';t.classList.add('copied');toast('คัดลอกข้อความแล้ว ไปวางส่งเพื่อนได้เลย');setTimeout(function(){s.textContent='คัดลอกข้อความ'},2200)};
+    try{navigator.clipboard.writeText(txt).then(done,function(){toast('คัดลอกไม่ได้ ลองกดค้างที่ลิงก์แล้วคัดลอกเอง')})}catch(err){toast('คัดลอกไม่ได้ ลองกดค้างที่ลิงก์แล้วคัดลอกเอง')}
+  }
+  else if(a==='startFriend'){resetF();if(location.hash==='#friend'){show('friend')}else{location.hash='friend'}}
+  else if(a==='fpick'){F.feel=t.dataset.id;redrawKeep()}
+  else if(a==='ftrait'){
+    var tr=t.dataset.t,k=F.traits.indexOf(tr);
+    if(k>-1){F.traits.splice(k,1)}
+    else if(F.traits.length>=4){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');toast('เลือกได้ไม่เกิน 4 คำ');return}
+    else F.traits.push(tr);
+    redrawKeep();
+  }
+  else if(a==='fnext'){F.step++;redraw()}
+  else if(a==='fprev'){F.step--;redraw()}
+  else if(a==='fanon'){F.anon=!F.anon;t.setAttribute('aria-checked',F.anon);0}
+  else if(a==='fsend'){
+    var nick=($('#nick')||{}).value||F.nick;
+    var sc=null,qn=0;if(hasQuiz()){sc=0;QUIZ.forEach(function(q){if(F.quiz[q.id]!=null){qn++;if(F.quiz[q.id]===state.quiz.mine[q.id])sc++}});if(!qn)sc=null}F.score=sc;F.qn=qn;
+    var fm={};state.qs.forEach(function(id){var qq=qOf(id);if(qq)fm[id]=fmtOf(qq)});
+    state.answers.unshift({qn:qn,fm:fm,notes:JSON.parse(JSON.stringify(F.notes)),sticker:F.sticker||null,liked:false,free:(F.free||'').trim(),score:sc,id:Date.now(),feel:F.feel,traits:F.traits.slice(),name:F.anon?'':(nick||'เพื่อน'),anon:F.anon,msgs:JSON.parse(JSON.stringify(F.msgs)),ago:'เมื่อสักครู่'});
+    save();F.step=4;redraw();confetti();
+  }
+  else if(a==='addq'){addCustom(($('#customIn')||{}).value)}
+  else if(a==='sugq'){addCustom(t.dataset.t)}
+  else if(a==='delq'){var did=+t.dataset.id;state.custom=state.custom.filter(function(c){return c.id!==did});state.qs=state.qs.filter(function(x){return x!==did});save();keepScroll(function(){var el=$('#s-ask');el.innerHTML=viewAsk();el.classList.add('on')})}
+  else if(a==='qopt'){var q=qOf(state.qs[F.qi]),val=optsOf(q)[+t.dataset.o];F.msgs[q.id]=val;$$('.optbig').forEach(function(b){b.classList.remove('sel');b.setAttribute('aria-pressed','false')});t.classList.add('sel');t.setAttribute('aria-pressed','true');updateQBtn();clearTimeout(adv);if(fmtOf(q)==='pick')adv=setTimeout(function(){if(cur==='friend'&&fsteps()[F.step-1]==='qa')qgo(1)},700)}
+  else if(a==='qheart'){var q2=qOf(state.qs[F.qi]),hn=+t.dataset.n;F.msgs[q2.id]=hn+'/5';$$('.heart').forEach(function(b,k){b.classList.toggle('on',k<hn);b.classList.remove('pop');if(k<hn){void b.offsetWidth;b.style.animationDelay=(k*60)+'ms';b.classList.add('pop')}});$('#rlbl').textContent=rateLbl(hn);updateQBtn()}
+  else if(a==='qchip'){var ta=$('#qtext'),cc=t.dataset.c;ta.value=ta.value.trim()?ta.value.trim()+' '+cc:cc+' เพราะ ';ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus()}
+  else if(a==='qskip'){var sq=qOf(state.qs[Math.min(F.qi,state.qs.length-1)]);delete F.msgs[sq.id];delete F.notes[sq.id];qgo(1)}
+  else if(a==='qnext'){qgo(1)}
+  else if(a==='qprev'){qgo(-1)}
+  else if(a==='stk'){F.sticker=F.sticker===t.dataset.id?null:t.dataset.id;$$('.stk').forEach(function(b){b.classList.toggle('sel',b.dataset.id===F.sticker)})}
+  else if(a==='like'){var lid=+t.dataset.id,an=state.answers.filter(function(x){return x.id===lid})[0];if(!an)return;an.liked=!an.liked;save();t.classList.toggle('on',an.liked);if(an.liked)toast('เก็บข้อความนี้ไว้ในใจแล้ว')}
+  else if(a==='randmsg'){var ms=$$('#s-results .msg');if(!ms.length)return;var pk=ms[Math.floor(Math.random()*ms.length)];pk.scrollIntoView({behavior:'smooth',block:'center'});pk.classList.remove('flash');void pk.offsetWidth;pk.classList.add('flash');t.classList.add('spin');setTimeout(function(){t.classList.remove('spin')},700)}
+  else if(a==='askrand'){var keep=state.qs.filter(function(x){return QS.every(function(q){return q.id!==x})});var pool=QS.map(function(q){return q.id}).sort(function(){return Math.random()-.5}).slice(0,5);state.qs=pool.concat(keep).sort(function(a,b){return a-b});save();redrawAsk();toast('สุ่มให้แล้ว 5 ข้อ')}
+  else if(a==='askclear'){state.qs=[];save();redrawAsk()}
+  else if(a==='grpall'){var g=+t.dataset.g,gids=QS.filter(function(q){return q.g===g}).map(function(q){return q.id}),alls=gids.every(function(x){return state.qs.indexOf(x)>-1});state.qs=state.qs.filter(function(x){return gids.indexOf(x)<0});if(!alls)state.qs=state.qs.concat(gids);state.qs.sort(function(a,b){return a-b});save();redrawAsk()}
+  else if(a==='regenopt'){var rq=qOf(t.dataset.id),rn=(state.optr[rq.id]||0)+1;state.optr[rq.id]=rn;state.opts[rq.id]=autoOpts(rq,rn).slice();save();redrawAsk();toast('สร้างตัวเลือกใหม่ให้แล้ว')}
+  else if(a==='fmt'){state.fmt[t.dataset.id]=t.dataset.f;save();redrawAsk()}
+  else if(a==='quizon'){state.quiz.on=!state.quiz.on;t.setAttribute('aria-checked',state.quiz.on);save();toast(state.quiz.on&&!mineDone()?'ตั้งคำตอบของเราก่อน เพื่อนถึงจะทายได้':state.quiz.on?'เปิดถามรู้ใจแล้ว':'ปิดถามรู้ใจแล้ว')}
+  else if(a==='mineopt'){state.quiz.mine[t.dataset.q]=+t.dataset.o;save();keepScroll(function(){var el=$('#s-mine');el.innerHTML=viewMine();el.classList.add('on')})}
+  else if(a==='qpick'){var qk=t.dataset.q,qv=+t.dataset.o;if(F.quiz[qk]===qv)delete F.quiz[qk];else F.quiz[qk]=qv;redrawKeep()}
+  else if(a==='minesave'){toast('บันทึกคำตอบของเราแล้ว');go('ask')}
+  else if(a==='defanon'){state.anon=!state.anon;t.setAttribute('aria-checked',state.anon);save()}
+  else if(a==='resetSample'){state.answers=JSON.parse(JSON.stringify(SAMPLES));save();FIL='all';toast('ใส่ข้อมูลตัวอย่างกลับมาแล้ว');redraw()}
+  else if(a==='clearAll'){state.answers=[];save();FIL='all';toast('ล้างคำตอบแล้ว');redraw()}
+});
+var adv;
+function qgo(d){clearTimeout(adv);var n=state.qs.length;if(d>0){if(F.qi<n-1)F.qi++;else F.step++}else{if(F.qi>0)F.qi--;else F.step--}redrawKeep();window.scrollTo({top:0,behavior:'smooth'})}
+function redrawAsk(){keepScroll(function(){var el=$('#s-ask');el.classList.add('noanim');el.innerHTML=viewAsk();el.classList.add('on')})}
+function redrawKeep(){keepScroll(function(){var el=$('#s-friend');el.innerHTML=VIEWS.friend();el.classList.add('on')})}
+
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='customIn'){e.preventDefault();addCustom(e.target.value)}});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.id==='qnote'){F.notes[t.dataset.q]=t.value;updateQBtn()}
+  else if(t.id==='qtext'){F.msgs[t.dataset.q]=t.value;var cn=$('#cn');if(cn)cn.textContent=t.value.length;updateQBtn()}
+  else if(t.id==='srange'){var v=+t.value;F.msgs[t.dataset.q]=v+'/10';$('#sn').textContent=v;t.style.setProperty('--p',v*10+'%');$('#sface').innerHTML=face(scaleFace(v),96);$('#shint').textContent='';var sn=$('.snum');sn.classList.remove('bump');void sn.offsetWidth;sn.classList.add('bump');updateQBtn()}
+  else if(t.classList&&t.classList.contains('optin')){state.opts[t.dataset.oid]=t.value.split(/[,،]/).map(function(s){return s.trim()}).filter(Boolean).slice(0,8);save()}
+  else if(t.classList&&t.classList.contains('endin')){var ee=endsOf(qOf(t.dataset.eid)).slice();ee[+t.dataset.ei]=t.value;state.ends[t.dataset.eid]=ee;save()}
+  else if(t.dataset&&t.dataset.q){F.msgs[t.dataset.q]=t.value}
+  else if(t.id==='nick'){F.nick=t.value}
+  else if(t.id==='free'){F.free=t.value}
+  else if(t.id==='nameIn'){state.name=t.value.trim()||'เพื่อน';$('#bigAv').textContent=state.name.charAt(0);$('#avatarBtn').textContent=state.name.charAt(0);$('.pf b').textContent=state.name;save()}
+});
+
+/* ripple */
+document.addEventListener('pointerdown',function(e){
+  var b=e.target.closest('.btn');if(!b||b.disabled)return;
+  var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+  s.className='rip';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(function(){s.remove()},700);
+});
+
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* background drifting faces */
+(function(){var b=$('.blobs');if(RM||!b)return;
+  for(var i=0;i<8;i++){var s=document.createElement('span');s.className='bgface';s.innerHTML=face(FEELS[i%6].id,44+(i%3)*14);s.style.left=((i*13+4)%94)+'%';s.style.animationDuration=(22+i*4)+'s';s.style.animationDelay=(-i*5)+'s';b.appendChild(s)}
+})();
+/* tilt */
+var tiltEl=null;
+function tiltReset(){if(tiltEl){tiltEl.style.setProperty('--rx','0deg');tiltEl.style.setProperty('--ry','0deg');tiltEl.style.setProperty('--tx','0px');tiltEl.style.setProperty('--ty','0px');tiltEl=null}}
+document.addEventListener('pointermove',function(e){
+  if(RM)return;
+  var t=e.target.closest&&e.target.closest('.hero,.sumcard,.linkcard,.pf,.quizcard');
+  if(tiltEl&&tiltEl!==t)tiltReset();
+  if(!t)return;tiltEl=t;
+  var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  t.style.setProperty('--ry',(x*7)+'deg');t.style.setProperty('--rx',(-y*7)+'deg');t.style.setProperty('--tx',(-x*10)+'px');t.style.setProperty('--ty',(-y*8)+'px');
+});
+document.addEventListener('pointerleave',tiltReset);
+/* spark burst */
+var SC=['#FFD36B','#FF9FAD','#8FD39A','#8DBFF0','#B79CF0','#FFB187'];
+document.addEventListener('click',function(e){
+  if(RM||!e.target.closest('.fbtn,.qopt,.chip,.feel-mini,.fl,.sw,.optbig,.heart,.stk,.likebtn,.chipbtn'))return;
+  for(var i=0;i<9;i++){
+    var d=document.createElement('i'),a=i/9*Math.PI*2+Math.random()*.5,dist=34+Math.random()*30,sz=5+Math.random()*5;
+    d.style.cssText='position:fixed;z-index:70;pointer-events:none;border-radius:50%;width:'+sz+'px;height:'+sz+'px;background:'+SC[i%6]+';left:'+(e.clientX-sz/2)+'px;top:'+(e.clientY-sz/2)+'px';
+    document.body.appendChild(d);
+    d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*dist+'px,'+Math.sin(a)*dist+'px) scale(.2)',opacity:0}],{duration:600+Math.random()*200,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=(function(n){return function(){n.remove()}})(d);
+  }
+},true);
+resetF();
+route();
+})();
+</script>
+</body>
+</html>
