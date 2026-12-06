@@ -805,12 +805,12 @@ function viewFriend(){
     '<div class="rise" style="--i:3;text-align:center;margin:18px 0 6px">'+face('happy',104,'qaface')+'</div>'+
     '<label class="field rise" style="--i:4"><span>ชื่อเล่นของเธอ</span><input type="text" id="nick" maxlength="14" autocomplete="off" placeholder="เช่น มายด์" value="'+esc(F.nick)+'"></label>'+
     '<p class="hint">ตอนส่งคำตอบ เลือกได้ว่าจะให้ '+nm+' เห็นชื่อนี้หรือไม่ระบุชื่อ</p>'+
-    '<button class="btn btn-primary block" data-act="fnext">ต่อไป'+ic('arrow','arr')+'</button><button class="skip" data-act="go" data-to="home">ออกก่อน</button>';
+    '<button class="btn btn-primary block" data-act="fnext">ต่อไป'+ic('arrow','arr')+'</button>'+(FCODE?'':'<button class="skip" data-act="go" data-to="home">ออกก่อน</button>');
   }else if(kind==='feel'){
     out+='<h1 class="h-title rise" style="--i:1">เวลาอยู่กับ '+nm+'<br>'+who+'รู้สึกยังไง</h1><p class="sub rise" style="--i:2">เลือกหน้าที่ตรงกับความรู้สึกมากที่สุด คำตอบไม่มีถูกผิด</p>'+
     '<div class="fgrid">'+FEELS.map(function(f,i){return '<button class="fbtn rise'+(F.feel===f.id?' sel':'')+'" style="--i:'+(i+3)+'" data-act="fpick" data-id="'+f.id+'" aria-pressed="'+(F.feel===f.id)+'">'+face(f.id,86)+f.th+'</button>'}).join('')+'</div>'+
     '<button class="btn btn-primary block" data-act="fnext"'+(F.feel?'':' disabled')+'>ต่อไป'+ic('arrow','arr')+'</button>'+
-    '<button class="skip" data-act="go" data-to="home">ออกก่อน</button>';
+    ''+(FCODE?'':'<button class="skip" data-act="go" data-to="home">ออกก่อน</button>');
   }else if(kind==='traits'){
     out+='<h1 class="h-title rise" style="--i:1">'+nm+' เป็นคนยังไง<br>ในสายตา'+who+'</h1><p class="sub rise" style="--i:2">แตะเลือกได้ไม่เกิน 4 คำ</p>'+
     '<div class="chips">'+TRAITS.map(function(t,i){var on=F.traits.indexOf(t)>-1;return '<button class="chip rise'+(on?' sel':'')+'" style="--i:'+(i+2)+';background:'+TCOL[i]+'" data-act="ftrait" data-t="'+t+'" aria-pressed="'+on+'">'+ic('check')+t+'</button>'}).join('')+'</div>'+
